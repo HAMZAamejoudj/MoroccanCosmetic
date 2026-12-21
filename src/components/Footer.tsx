@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { useTranslations } from "@/i18n/useTranslations";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPathForLocale } from "@/lib/localeCatalog";
@@ -32,7 +32,7 @@ function SocialLinks() {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="p-2 rounded-full bg-foreground/5 hover:bg-rose transition-all duration-300 text-foreground/80 hover:text-white flex items-center justify-center cursor-pointer"
+          className="w-11 h-11 rounded-full bg-white/10 hover:bg-rose transition-all duration-300 text-white flex items-center justify-center cursor-pointer"
           aria-label={label}
         >
           {label === "Facebook" && (
@@ -58,8 +58,9 @@ function SocialLinks() {
 
 function FooterHeading({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-sm font-semibold mb-6 text-foreground tracking-wide uppercase">
+    <p className="flex items-center gap-2 text-lg font-bold mb-6 text-rose-light tracking-tight">
       {children}
+      <ArrowRight className="w-4 h-4 rtl:rotate-180" aria-hidden />
     </p>
   );
 }
@@ -84,9 +85,9 @@ export default function Footer() {
   }));
 
   return (
-    <footer id="footer" className="bg-secondary text-foreground font-sans">
+    <footer id="footer" className="theme-dark font-sans">
       <PreFooterCta />
-      <div className="pt-16 pb-8 border-t border-border/40">
+      <div className="pt-4 md:pt-8 pb-8">
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 mb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-12 gap-10 xl:gap-6 2xl:gap-10 items-start">
           <div
@@ -104,13 +105,13 @@ export default function Footer() {
               <Image
                 src="/moroccan-cosmetic-logo.svg"
                 alt={`${siteConfig.brandName} logo`}
-                width={2172}
-                height={724}
+                width={1666}
+                height={596}
                 className="h-10 md:h-12 w-auto max-w-[12rem] object-contain object-left"
               />
             </Link>
             <p
-              className="footer-brand-desc text-sm leading-relaxed text-muted-foreground font-light mb-6 max-w-[16rem]"
+              className="footer-brand-desc text-[15px] leading-relaxed text-muted-foreground mb-6 max-w-[17rem]"
               dir={locale === "ar" ? "rtl" : "ltr"}
             >
               {t.footerDesc}
@@ -124,9 +125,9 @@ export default function Footer() {
               <li>
                 <a
                   href={`tel:${siteConfig.phoneE164}`}
-                  className="inline-flex items-start gap-3 hover:text-rose transition-colors group"
+                  className="inline-flex items-start gap-3 hover:text-white transition-colors group"
                 >
-                  <div className="p-2.5 rounded-full bg-rose/10 text-rose shrink-0 group-hover:bg-rose group-hover:text-white transition-colors">
+                  <div className="p-2.5 rounded-full bg-white/10 text-rose-light shrink-0 group-hover:bg-rose group-hover:text-white transition-colors">
                     <Phone className="w-4 h-4" aria-hidden />
                   </div>
                   <span className="mt-1.5 font-medium">{siteConfig.phoneDisplay}</span>
@@ -137,9 +138,9 @@ export default function Footer() {
                   href={getWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-start gap-3 hover:text-rose transition-colors group"
+                  className="inline-flex items-start gap-3 hover:text-white transition-colors group"
                 >
-                  <div className="p-2.5 rounded-full bg-rose/10 text-rose shrink-0 group-hover:bg-rose group-hover:text-white transition-colors">
+                  <div className="p-2.5 rounded-full bg-white/10 text-rose-light shrink-0 group-hover:bg-rose group-hover:text-white transition-colors">
                     <svg
                       className="w-4 h-4"
                       viewBox="0 0 24 24"
@@ -153,7 +154,7 @@ export default function Footer() {
                 </a>
               </li>
               <li className="inline-flex items-start gap-3 group">
-                <div className="p-2.5 rounded-full bg-rose/10 text-rose shrink-0">
+                <div className="p-2.5 rounded-full bg-white/10 text-rose-light shrink-0">
                   <MapPin className="w-4 h-4" aria-hidden />
                 </div>
                 <span className="mt-1.5 font-medium">{addressLine}</span>
@@ -166,9 +167,9 @@ export default function Footer() {
               <li className="min-w-0 max-w-full">
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="flex items-center gap-3 min-w-0 max-w-full hover:text-rose transition-colors group"
+                  className="flex items-center gap-3 min-w-0 max-w-full hover:text-white transition-colors group"
                 >
-                  <div className="p-2.5 rounded-full bg-rose/10 text-rose shrink-0 group-hover:bg-rose group-hover:text-white transition-colors">
+                  <div className="p-2.5 rounded-full bg-white/10 text-rose-light shrink-0 group-hover:bg-rose group-hover:text-white transition-colors">
                     <Mail className="w-4 h-4" aria-hidden />
                   </div>
                   <span className="min-w-0 flex-1 whitespace-nowrap font-medium text-[11px] md:text-xs tracking-tight">
@@ -186,9 +187,9 @@ export default function Footer() {
                 <li key={href}>
                   <Link
                     href={href}
-                    className="text-muted-foreground hover:text-rose transition-colors font-medium flex items-center gap-2"
+                    className="text-[15px] text-white/80 hover:text-white transition-colors font-medium flex items-center gap-2"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-rose/40"></span>
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-light/60"></span>
                     {label}
                   </Link>
                 </li>
@@ -198,7 +199,7 @@ export default function Footer() {
 
           <div className="xl:col-span-2">
             <FooterHeading>{t.footerPayment}</FooterHeading>
-            <div className="rounded-2xl bg-card border border-border/80 p-2 sm:p-3 flex items-center justify-center shadow-sm w-full h-32 xl:h-36 hover:shadow-md hover:border-rose/20 transition-all duration-300 overflow-hidden">
+            <div className="rounded-[1.25rem] bg-white p-2 sm:p-3 flex items-center justify-center shadow-sm w-full h-32 xl:h-36 hover:shadow-lg transition-all duration-300 overflow-hidden">
               <Image
                 src={siteImages.paymentMethods.src}
                 alt={siteImages.paymentMethods.alt}
@@ -212,7 +213,7 @@ export default function Footer() {
           
           <div className="xl:col-span-2">
             <FooterHeading>{t.footerPartners}</FooterHeading>
-            <div className="rounded-2xl bg-card border border-border/80 p-2 sm:p-3 flex items-center justify-center shadow-sm w-full h-32 xl:h-36 hover:shadow-md hover:border-rose/20 transition-all duration-300 overflow-hidden">
+            <div className="rounded-[1.25rem] bg-white p-2 sm:p-3 flex items-center justify-center shadow-sm w-full h-32 xl:h-36 hover:shadow-lg transition-all duration-300 overflow-hidden">
               <Image
                 src={siteImages.shippingPartners.src}
                 alt={siteImages.shippingPartners.alt}
@@ -226,8 +227,8 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 pt-6 border-t border-border/60 flex items-center justify-center">
-        <p className="text-sm text-muted-foreground font-light text-center">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 pt-6 border-t border-border flex items-center justify-center">
+        <p className="text-sm text-muted-foreground text-center">
           {t.footerRights}
         </p>
       </div>

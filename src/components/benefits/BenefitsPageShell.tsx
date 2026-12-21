@@ -9,20 +9,8 @@ import { useTranslations } from "@/i18n/useTranslations";
 import { useLocale } from "@/context/LocaleContext";
 import { localizedPathForLocale } from "@/lib/localeCatalog";
 import { siteImages } from "@/config/siteImages";
-import {
-  ArrowRight,
-  Star,
-  ShieldCheck,
-  Package,
-  Tag,
-  Handshake,
-  Sprout,
-  Droplet,
-  Droplets,
-  Flower2,
-  Bath,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { SiteIcon, type SiteIconName } from "@/components/ui/SiteIcon";
 
 const INGREDIENT_SLUGS = [
   "argan-oil",
@@ -32,22 +20,22 @@ const INGREDIENT_SLUGS = [
   "nila-powder",
 ] as const;
 
-const CORE_BENEFIT_ICONS = [
-  Star,
-  ShieldCheck,
-  Package,
-  Tag,
-  Handshake,
-  Sprout,
-] as const;
+const CORE_BENEFIT_ICONS: readonly SiteIconName[] = [
+  "organic",
+  "certified",
+  "low-moq",
+  "private-label-bottles",
+  "fast-quote",
+  "cruelty-free",
+];
 
-const INGREDIENT_ICONS = [
-  Droplet,
-  Droplets,
-  Flower2,
-  Bath,
-  Sparkles,
-] as const;
+const INGREDIENT_ICONS: readonly SiteIconName[] = [
+  "argan-oil",
+  "botanical-oil",
+  "skin-care",
+  "facial-spa",
+  "cream-jar",
+];
 
 export default function BenefitsPageShell() {
   const t = useTranslations("benefits");
@@ -60,7 +48,7 @@ export default function BenefitsPageShell() {
 
       <main className="pt-20 md:pt-24">
         {/* HERO SECTION */}
-        <section className="relative py-20 md:py-28 overflow-hidden">
+        <section className="theme-dark page-hero py-20 md:py-28">
           {/* Hero Background Image */}
           <div className="absolute inset-0 z-0">
             <Image
@@ -71,17 +59,17 @@ export default function BenefitsPageShell() {
               className="object-cover object-center"
             />
             {/* Subtle Gradient & Backdrop Blur Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-b from-blush/80 via-blush/60 to-blush/90 backdrop-blur-[2px]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[hsl(var(--ink)/0.92)] via-[hsl(var(--ink)/0.8)] to-[hsl(var(--ink)/0.95)]" />
           </div>
 
           <div className="container-wide px-4 md:px-8 relative z-10 text-center max-w-4xl mx-auto">
-            <span className="text-sm font-semibold uppercase tracking-wider text-rose">
+            <span className="eyebrow">
               {t.heroSub}
             </span>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-semibold mt-3 mb-6 text-foreground leading-tight">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.01em] mt-3 mb-6 text-foreground leading-tight">
               {t.heroTitle}
             </h1>
-            <p className="text-base md:text-lg text-foreground/80 font-medium max-w-2xl mx-auto">
+            <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               {t.heroDesc}
             </p>
           </div>
@@ -92,15 +80,19 @@ export default function BenefitsPageShell() {
           <div className="container-wide px-4 md:px-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {t.coreBenefits.map((benefit, i) => {
+                const iconName = CORE_BENEFIT_ICONS[i % CORE_BENEFIT_ICONS.length];
                 return (
                   <div
                     key={i}
-                    className="p-8 rounded-3xl bg-card border border-border shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-start"
+                    className="p-8 rounded-[1.5rem] bg-card border border-border shadow-sm hover:shadow-md transition-all duration-300 flex flex-col items-start"
                   >
-                    <h3 className="text-xl font-serif font-semibold text-foreground mb-4">
+                    <div className="w-12 h-12 rounded-2xl bg-rose/10 text-rose flex items-center justify-center mb-5">
+                      <SiteIcon name={iconName} className="w-7 h-7" />
+                    </div>
+                    <h3 className="text-xl font-bold text-foreground mb-4">
                       {benefit.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground font-light leading-relaxed">
+                    <p className="text-sm text-muted-foreground leading-relaxed">
                       {benefit.desc}
                     </p>
                   </div>
@@ -114,7 +106,7 @@ export default function BenefitsPageShell() {
         <section className="py-10">
           <div className="container-wide px-4 md:px-8">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
-              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-sm border border-border">
+              <div className="relative aspect-[4/3] rounded-[1.5rem] overflow-hidden shadow-sm border border-border">
                 <Image
                   src={siteImages.benefitsGallery.arganBottles.src}
                   alt={siteImages.benefitsGallery.arganBottles.alt}
@@ -123,7 +115,7 @@ export default function BenefitsPageShell() {
                   className="object-cover object-center hover:scale-105 transition-transform duration-700"
                 />
               </div>
-              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-sm border border-border">
+              <div className="relative aspect-[4/3] rounded-[1.5rem] overflow-hidden shadow-sm border border-border">
                 <Image
                   src={siteImages.benefitsGallery.ibcContainer.src}
                   alt={siteImages.benefitsGallery.ibcContainer.alt}
@@ -132,7 +124,7 @@ export default function BenefitsPageShell() {
                   className="object-cover object-[center_60%] hover:scale-105 transition-transform duration-700"
                 />
               </div>
-              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-sm border border-border">
+              <div className="relative aspect-[4/3] rounded-[1.5rem] overflow-hidden shadow-sm border border-border">
                 <Image
                   src={siteImages.benefitsGallery.palletShipment.src}
                   alt={siteImages.benefitsGallery.palletShipment.alt}
@@ -150,17 +142,17 @@ export default function BenefitsPageShell() {
           <div className="container-wide px-4 md:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-6">
-                <span className="text-sm font-semibold uppercase tracking-wider text-rose">
+                <span className="eyebrow">
                   {t.ingredientsSub}
                 </span>
-                <h2 className="text-2xl md:text-3xl lg:text-4xl font-serif font-semibold mt-2 mb-6">
+                <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mt-2 mb-6">
                   {t.ingredientsTitle}
                 </h2>
-                <p className="text-base text-muted-foreground font-light leading-relaxed mb-8">
+                <p className="text-base text-muted-foreground leading-relaxed mb-8">
                   {t.ingredientsDesc}
                 </p>
 
-                <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-md border border-border max-w-md">
+                <div className="relative aspect-[4/3] rounded-[1.5rem] overflow-hidden shadow-md border border-border max-w-md">
                   <Image
                     src={siteImages.benefitsHero.src}
                     alt={siteImages.benefitsHero.alt}
@@ -174,15 +166,20 @@ export default function BenefitsPageShell() {
               <div className="lg:col-span-6 space-y-5">
                 {t.traditionalIngredients.map((item, i) => {
                   const slug = INGREDIENT_SLUGS[i];
+                  const iconName = INGREDIENT_ICONS[i % INGREDIENT_ICONS.length];
                   return (
                     <div
                       key={i}
-                      className="p-5 rounded-2xl bg-card border border-border shadow-xs flex flex-col group hover:border-rose/30 transition-colors"
+                      className="p-5 rounded-[1.25rem] bg-card border border-border shadow-xs flex items-start gap-4 group hover:border-rose/30 transition-colors"
                     >
+                      <div className="w-11 h-11 rounded-xl bg-rose/10 text-rose flex items-center justify-center shrink-0 mt-0.5">
+                        <SiteIcon name={iconName} className="w-6 h-6" />
+                      </div>
+                      <div className="flex-1 min-w-0">
                       <h3 className="text-base font-semibold text-foreground mb-1">
                         {item.title}
                       </h3>
-                      <p className="text-sm text-muted-foreground font-light leading-relaxed">
+                      <p className="text-sm text-muted-foreground leading-relaxed">
                         {item.desc}
                       </p>
                       {slug && (
@@ -200,6 +197,7 @@ export default function BenefitsPageShell() {
                           <ArrowRight className={`w-3.5 h-3.5 ${flip ? "rotate-180" : ""}`} />
                         </Link>
                       )}
+                      </div>
                     </div>
                   );
                 })}
@@ -212,10 +210,10 @@ export default function BenefitsPageShell() {
         {t.seoSection && (
           <section className="py-16 md:py-24">
             <div className="container-wide px-4 md:px-8 max-w-4xl mx-auto text-center">
-              <h2 className="text-2xl md:text-3xl font-serif font-semibold text-foreground mb-6">
+              <h2 className="text-2xl md:text-3xl font-bold mb-6">
                 {t.seoSection.title}
               </h2>
-              <div className="space-y-4 text-base md:text-lg text-muted-foreground font-light leading-relaxed text-justify md:text-center">
+              <div className="space-y-4 text-base md:text-lg text-muted-foreground leading-relaxed text-justify md:text-center">
                 <p>{t.seoSection.p1}</p>
                 <p>{t.seoSection.p2}</p>
               </div>

@@ -11,28 +11,31 @@ export default function PreFooterCta() {
   const whatsappUrl = getWhatsAppUrl();
 
   return (
-    <section className="py-16 md:py-24 bg-background border-t border-border/40" aria-labelledby="pre-footer-cta-title">
-      <div className={`${PAGE_CONTAINER} max-w-4xl mx-auto text-center`}>
-        <div className="p-10 md:p-14 rounded-[2.5rem] bg-[#1a2230] text-white shadow-xl relative overflow-hidden">
+    <section className="pt-16 md:pt-24 pb-12 md:pb-16" aria-labelledby="pre-footer-cta-title">
+      <div className={PAGE_CONTAINER}>
+        <div data-aos="fade-up" className="relative overflow-hidden rounded-[1.5rem] bg-rose px-6 py-12 md:px-14 md:py-16 text-white">
           <div
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-rose/20 via-transparent to-transparent opacity-50"
+            className="pointer-events-none absolute -end-24 -top-24 h-72 w-72 rounded-full border-[40px] border-white/10"
             aria-hidden
           />
-          <div className="relative z-10">
-            <h2
-              id="pre-footer-cta-title"
-              className="text-3xl md:text-4xl font-serif font-semibold mb-6"
-            >
-              {t.preFooterTitle}
-            </h2>
-            <p className="text-white/80 mb-8 max-w-2xl mx-auto text-base md:text-lg font-light leading-relaxed">
-              {t.preFooterDesc}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/contact/"
-                className="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-full bg-rose text-white hover:bg-rose-dark font-semibold shadow-lg hover:shadow-rose/30 transition-all duration-300 btn-glow"
+          <div
+            className="pointer-events-none absolute -bottom-32 -start-20 h-72 w-72 rounded-full bg-rose-dark/40 blur-2xl"
+            aria-hidden
+          />
+          <div className="relative z-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+            <div className="max-w-2xl">
+              <h2
+                id="pre-footer-cta-title"
+                className="!text-white text-3xl md:text-[2.6rem] leading-[1.1] font-bold mb-4"
               >
+                {t.preFooterTitle}
+              </h2>
+              <p className="text-white/90 text-base md:text-lg leading-relaxed">
+                {t.preFooterDesc}
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3">
+              <Link href="/contact/" className="btn-pill-light">
                 {t.headerRequestQuote}
                 <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </Link>
@@ -40,7 +43,7 @@ export default function PreFooterCta() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 h-12 px-8 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 font-semibold transition-all duration-300"
+                className="btn-pill-outline text-white"
               >
                 {t.chatWhatsApp}
               </a>

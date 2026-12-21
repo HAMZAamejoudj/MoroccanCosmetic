@@ -2,10 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, useState } from "react";
 import HeroTypewriter from "@/components/home/HeroTypewriter";
 import HeroSlider from "@/components/home/HeroSlider";
-import HeroSlideContent, { type HeroSlideCopy } from "@/components/home/HeroSlideContent";
 import { siteImages } from "@/config/siteImages";
 import type { SiteLocale } from "@/i18n/locale";
 import type enHomePage from "@/i18n/locales/en/homePage.json";
@@ -13,26 +11,9 @@ import type enHome from "@/i18n/locales/en/home.json";
 import type enBlog from "@/i18n/locales/en/blog.json";
 import {
   ArrowRight,
-  BadgeCheck,
-  Building2,
   Check,
-  ClipboardList,
-  FileCheck,
-  FlaskConical,
-  Globe2,
-  Mail,
-  Receipt,
-  Plane,
-  ShieldCheck,
-  Store,
-  Truck,
-  Droplet,
-  Package,
-  Tag,
-  MessageSquare,
-  BookOpen,
-  Settings,
 } from "lucide-react";
+import { SiteIcon, type SiteIconName } from "@/components/ui/SiteIcon";
 import { businessFacts } from "@/config/businessFacts";
 import { getWhatsAppUrl } from "@/config/siteConfig";
 import { localizedPathForLocale } from "@/lib/localeCatalog";
@@ -40,8 +21,9 @@ import { getHomeFaqItems } from "./homeFaq";
 import { homeImages } from "./homeImages";
 import LatestGuidesSection, { type LatestGuidePost } from "./LatestGuidesSection";
 import { PAGE_CONTAINER } from "@/lib/pageContainer";
+import DragCarousel from "@/components/ui/DragCarousel";
 
-const bodyText = "text-muted-foreground font-light leading-relaxed";
+const bodyText = "text-muted-foreground leading-relaxed";
 
 const CATALOG_IMAGES = [
   homeImages.arganOil,
@@ -87,10 +69,10 @@ const CATALOG_SLUGS = [
   "argan-lip-balm",
 ] as const;
 
-const DOC_ICONS = [ClipboardList, ShieldCheck, FileCheck, BadgeCheck, Receipt] as const;
-const AUDIENCE_ICONS = [Truck, Building2, Store, FlaskConical] as const;
-const ORDER_ICONS = [MessageSquare, BookOpen, FileCheck, Settings, Plane] as const;
-const FACTORY_ICONS = [Building2, ClipboardList, ShieldCheck, Tag] as const;
+const DOC_ICONS: readonly SiteIconName[] = ["certified", "quality-verified", "organic", "cruelty-free", "low-moq"];
+const AUDIENCE_ICONS: readonly SiteIconName[] = ["private-label-bottles", "skin-care", "cream-jar", "formulation-lab"];
+const ORDER_ICONS: readonly SiteIconName[] = ["fast-quote", "botanical-oil", "certified", "formulation-lab", "low-moq"];
+const FACTORY_ICONS: readonly SiteIconName[] = ["organic", "certified", "quality-verified", "private-label-bottles"];
 
 function HeroTrustPoints({
   factoryLabel,
@@ -103,22 +85,22 @@ function HeroTrustPoints({
   bulkLabel: string | null;
   exportLabel: string | null;
 }) {
-  const points: { text: string; icon: typeof Building2 }[] = [
-    { text: factoryLabel, icon: Building2 },
+  const points: { text: string; icon: SiteIconName }[] = [
+    { text: factoryLabel, icon: "organic" },
   ];
   if (bulkLabel) {
-    points.push({ text: bulkLabel, icon: Package });
+    points.push({ text: bulkLabel, icon: "low-moq" });
   }
-  points.push({ text: batchDocsLabel, icon: FileCheck });
+  points.push({ text: batchDocsLabel, icon: "certified" });
   if (exportLabel) {
-    points.push({ text: exportLabel, icon: Globe2 });
+    points.push({ text: exportLabel, icon: "quality-verified" });
   }
 
   return (
-    <ul className="grid grid-cols-1 sm:grid-cols-2 justify-items-center gap-x-4 gap-y-3.5 mb-8">
-      {points.map(({ text, icon: Icon }) => (
-        <li key={text} className="flex items-center gap-2.5 text-sm font-semibold text-[#2f261d]">
-          <Icon className="w-4 h-4 text-rose shrink-0" strokeWidth={2} />
+    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 mb-9 max-w-xl">
+      {points.map(({ text, icon }) => (
+        <li key={text} className="flex items-center gap-2.5 text-sm font-semibold text-white/90">
+          <SiteIcon name={icon} className="w-5 h-5 text-rose-light" />
           <span>{text}</span>
         </li>
       ))}
@@ -145,7 +127,6 @@ export default function HomePageContent({
 }) {
   const faqItems = getHomeFaqItems(t);
   const flipArrow = locale === "ar";
-  const [heroSlide, setHeroSlide] = useState(0);
   const whatsappUrl = getWhatsAppUrl();
 
   const bulkTrust =
@@ -177,133 +158,32 @@ export default function HomePageContent({
     return { ...doc, title, icon: DOC_ICONS[i] };
   });
 
-  const heroAltSlides: HeroSlideCopy[] =
-    locale === "fr"
-      ? [
-          {
-            eyebrow: "Vrac · Direct usine",
-            title: "Huile d'argan et ingrédients marocains",
-            accent: "du bidon de 5 L à l'IBC de 1 000 L",
-            text: "Huile d'argan pressée à froid, huile de figue de Barbarie, eaux florales, savon noir et argiles, conditionnés en bidons, fûts et IBC, avec COA par lot et documents d'export.",
-            points: ["5 L · 25 L · 200 L · IBC 1 000 L", "COA et FDS par lot", "Échantillons avant commande"],
-            primary: { label: "Demander les prix en gros", href: localizedPathForLocale("/contact", locale) },
-            secondary: { label: "Voir les produits", href: localizedPathForLocale("/products", locale) },
-          },
-          {
-            eyebrow: "De l'arganier à votre marque",
-            title: "Votre propre marque de cosmétiques marocains",
-            accent: "en marque blanche dès 50 pièces",
-            text: "Choisissez vos produits, flacons et étiquettes. Nous formulons, remplissons et emballons à Marrakech, prêts à vendre sous votre nom.",
-            points: ["MOQ dès 50 pièces", "Formules et parfums sur mesure", "Étiquettes, étuis et coffrets"],
-            primary: { label: "Lancer ma marque blanche", href: localizedPathForLocale("/private-label-moroccan-cosmetics", locale) },
-            secondary: { label: tNav.chatWhatsApp, href: whatsappUrl, external: true },
-          },
-        ]
-      : locale === "ar"
-        ? [
-            {
-              eyebrow: "بالجملة · مباشرة من المصنع",
-              title: "زيت الأركان والمكونات المغربية",
-              accent: "من عبوة 5 لتر إلى حاوية 1000 لتر",
-              text: "زيت أركان معصور على البارد، زيت التين الشوكي، المياه الزهرية، الصابون البلدي والطين، معبأة في عبوات وبراميل وحاويات IBC، مع شهادة تحليل لكل دفعة ووثائق التصدير.",
-              points: ["5 لتر · 25 لتر · 200 لتر · IBC 1000 لتر", "COA وMSDS لكل دفعة", "عينات قبل الطلب"],
-              primary: { label: "اطلبوا أسعار الجملة", href: localizedPathForLocale("/contact", locale) },
-              secondary: { label: "تصفح المنتجات", href: localizedPathForLocale("/products", locale) },
-            },
-            {
-              eyebrow: "من شجرة الأركان إلى علامتكم",
-              title: "علامتكم الخاصة لمستحضرات التجميل المغربية",
-              accent: "بالعلامة الخاصة ابتداءً من 50 قطعة",
-              text: "اختاروا منتجاتكم وعبواتكم وملصقاتكم، ونحن نركّب ونعبّئ ونغلّف في مراكش، جاهزة للبيع باسمكم.",
-              points: ["حد أدنى من 50 قطعة", "تركيبات وروائح حسب الطلب", "ملصقات وعلب وهدايا"],
-              primary: { label: "أطلقوا علامتكم الخاصة", href: localizedPathForLocale("/private-label-moroccan-cosmetics", locale) },
-              secondary: { label: tNav.chatWhatsApp, href: whatsappUrl, external: true },
-            },
-          ]
-        : [
-            {
-              eyebrow: "Bulk supply · Factory-direct",
-              title: "Bulk Argan Oil & Moroccan Ingredients",
-              accent: "From 5 L Jerrycans to 1,000 L IBC",
-              text: "Cold-pressed argan oil, prickly pear seed oil, floral waters, black soap and clays packed in jerrycans, drums and IBC containers, with a COA per batch and export documents.",
-              points: ["5 L · 25 L · 200 L · 1,000 L IBC", "COA & MSDS per batch", "Samples before ordering"],
-              primary: { label: "Request Bulk Pricing", href: localizedPathForLocale("/contact", locale) },
-              secondary: { label: "View Products", href: localizedPathForLocale("/products", locale) },
-            },
-            {
-              eyebrow: "From the argan tree to your brand",
-              title: "Your Own Moroccan Cosmetics Brand",
-              accent: "Private Label from 50 Pieces",
-              text: "Choose your products, bottles and labels. We formulate, fill and pack in Marrakech, ready to sell under your name.",
-              points: ["MOQ from 50 pieces", "Custom formulas & scents", "Labels, boxes & gift sets"],
-              primary: { label: "Start Your Private Label", href: localizedPathForLocale("/private-label-moroccan-cosmetics", locale) },
-              secondary: { label: tNav.chatWhatsApp, href: whatsappUrl, external: true },
-            },
-          ];
-
   return (
     <main>
       <section
         id="home"
-        className="relative min-h-[100svh] flex flex-col justify-center pt-28 pb-14 md:pt-32 md:pb-16 overflow-hidden"
+        className="relative min-h-[100svh] flex flex-col justify-center pt-28 pb-20 md:pt-32 md:pb-24 overflow-hidden bg-ink"
       >
         <HeroSlider
-          active={heroSlide}
-          onChange={setHeroSlide}
-          dotLabel={(n) =>
-            locale === "fr" ? `Afficher la diapositive ${n}` : locale === "ar" ? `عرض الشريحة ${n}` : `Show slide ${n}`
-          }
-          slides={[
-            {
-              src: homeImages.hero.src,
-              alt: homeImages.hero.alt,
-              position: "center",
-              caption:
-                locale === "fr" ? "Flaconnage en marque blanche" : locale === "ar" ? "تعبئة بالعلامة الخاصة" : "Private label bottling",
-            },
-            {
-              src: siteImages.heroSlides.bulkSupply.src,
-              alt: siteImages.heroSlides.bulkSupply.alt,
-              position: "center",
-              caption:
-                locale === "fr" ? "Vrac : bidons de 5 L à IBC de 1 000 L" : locale === "ar" ? "بالجملة: من 5 لتر إلى حاويات 1000 لتر" : "Bulk supply: 5 L jerrycans to 1,000 L IBC",
-            },
-            {
-              src: siteImages.heroSlides.arganTree.src,
-              alt: siteImages.heroSlides.arganTree.alt,
-              position: "center 65%",
-              caption:
-                locale === "fr" ? "De l'arganier à votre marque" : locale === "ar" ? "من شجرة الأركان إلى علامتكم" : "From the argan tree to your brand",
-            },
-          ]}
+          video={{
+            src: "/videos/argan-forest-hero.mp4",
+            mobileSrc: "/videos/argan-forest-hero-mobile.mp4",
+            poster: "/videos/argan-forest-hero-poster.jpg",
+          }}
         />
 
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
-          <div className="home-hero-card-slot relative isolate">
-            <div
-              className="pointer-events-none absolute -top-10 -left-8 z-0 h-40 w-40 rounded-full bg-[#f5ead8]/30 blur-[48px] md:-top-12 md:-left-10 md:h-52 md:w-52 md:blur-[64px]"
-              aria-hidden
-            />
-            <div
-              className="pointer-events-none absolute -top-2 left-8 z-0 h-24 w-[85%] rounded-[2rem] bg-[#e8dcc8]/20 blur-2xl md:blur-3xl"
-              aria-hidden
-            />
-            <div
-              className="pointer-events-none absolute inset-0 -z-10 rounded-[2rem] shadow-[0_0_70px_20px_rgba(210,190,160,0.35)]"
-              aria-hidden
-            />
-            <div className="home-hero-card hero-card-enter relative z-10 rounded-3xl bg-[#f3ede4]/55 backdrop-blur-[6px] text-[#2c241c] p-7 md:p-10 border border-[#c9b896]/55 shadow-[0_24px_55px_-18px_rgba(60,48,36,0.35)]">
-            <div key={heroSlide} className="hero-slide-content">
-            {heroSlide === 0 ? (
-            <>
-            <p className="text-[11px] tracking-[0.18em] uppercase font-bold text-[#4a3c2e] mb-4">
+          <div className="home-hero-card relative max-w-3xl text-white">
+            <div className="hero-card-enter">
+            <div className="hero-slide-content">
+            <p className="eyebrow !text-rose-light mb-5">
               {t.heroEyebrow}
             </p>
-            <h1 className="text-3xl md:text-4xl lg:text-[2.75rem] font-serif font-bold tracking-tight leading-[1.15] mb-5 text-[#2a2218]">
+            <h1 className="text-[2.1rem] md:text-[2.8rem] lg:text-[3.1rem] font-bold tracking-[-0.01em] leading-[1.1] mb-5 text-white">
               {t.heroTitle}{" "}
               <span className="sr-only">{t.heroTitleAccent}</span>
               <HeroTypewriter
-                className="hero-accent block min-h-[1.15em]"
+                className="hero-accent block min-h-[1.15em] font-sans font-bold tracking-tight"
                 phrases={
                   locale === "fr"
                     ? [t.heroTitleAccent, "vrac pour vos formules", "marque blanche à votre nom"]
@@ -313,34 +193,34 @@ export default function HomePageContent({
                 }
               />
             </h1>
-            <p className="text-sm md:text-base text-[#2f261d] leading-relaxed mb-4 font-medium">
+            <p className="text-base text-white/90 leading-relaxed mb-6 max-w-xl">
               {t.heroIntro}
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-1.5 mb-6 text-xs text-[#3d2e22]">
-              <span className="font-bold text-[#9c3d2e] self-center me-1">
+            <div className="flex flex-wrap items-center gap-2 mb-7 text-xs md:text-sm text-white">
+              <span className="font-bold text-rose-light self-center me-1">
                 {locale === "fr" ? "Produits phares :" : locale === "ar" ? "أبرز المنتجات:" : "Flagship:"}
               </span>
               <Link
                 href={localizedPathForLocale("/products/argan-oil", locale)}
-                className="px-2.5 py-1 rounded-full bg-white/75 hover:bg-white border border-[#c9b896]/60 transition-colors font-semibold hover:text-rose shadow-2xs"
+                className="px-3 py-1 rounded-full bg-white/10 hover:bg-white hover:text-ink border border-white/25 backdrop-blur-sm transition-colors font-semibold"
               >
                 {locale === "fr" ? "Huile d'Argan" : locale === "ar" ? "زيت الأركان" : "Argan Oil"}
               </Link>
               <Link
                 href={localizedPathForLocale("/products/prickly-pear", locale)}
-                className="px-2.5 py-1 rounded-full bg-white/75 hover:bg-white border border-[#c9b896]/60 transition-colors font-semibold hover:text-rose shadow-2xs"
+                className="px-3 py-1 rounded-full bg-white/10 hover:bg-white hover:text-ink border border-white/25 backdrop-blur-sm transition-colors font-semibold"
               >
                 {locale === "fr" ? "Figue de Barbarie" : locale === "ar" ? "التين الشوكي" : "Prickly Pear"}
               </Link>
               <Link
                 href={localizedPathForLocale("/products/black-soap", locale)}
-                className="px-2.5 py-1 rounded-full bg-white/75 hover:bg-white border border-[#c9b896]/60 transition-colors font-semibold hover:text-rose shadow-2xs"
+                className="px-3 py-1 rounded-full bg-white/10 hover:bg-white hover:text-ink border border-white/25 backdrop-blur-sm transition-colors font-semibold"
               >
                 {locale === "fr" ? "Savon Noir" : locale === "ar" ? "الصابون البلدي" : "Black Soap"}
               </Link>
               <Link
                 href={localizedPathForLocale("/products/ghassoul-clay", locale)}
-                className="px-2.5 py-1 rounded-full bg-white/75 hover:bg-white border border-[#c9b896]/60 transition-colors font-semibold hover:text-rose shadow-2xs"
+                className="px-3 py-1 rounded-full bg-white/10 hover:bg-white hover:text-ink border border-white/25 backdrop-blur-sm transition-colors font-semibold"
               >
                 {locale === "fr" ? "Ghassoul" : locale === "ar" ? "طين الغاسول" : "Ghassoul Clay"}
               </Link>
@@ -351,10 +231,10 @@ export default function HomePageContent({
               bulkLabel={bulkTrust}
               exportLabel={exportTrust}
             />
-            <div className="flex flex-col sm:flex-row sm:justify-center gap-3 w-full">
+            <div className="flex flex-col sm:flex-row gap-3 w-full">
               <Link
                 href={localizedPathForLocale("/contact", locale)}
-                className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-rose text-white hover:bg-rose-dark shadow-lg hover:shadow-rose/30 font-semibold text-sm transition-all duration-300 btn-glow"
+                className="btn-pill"
               >
                 {t.heroBtnCatalog}
                 <ArrowRight className={`w-4 h-4 ${flipArrow ? "rotate-180" : ""}`} />
@@ -363,389 +243,344 @@ export default function HomePageContent({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full border border-[#3d342a]/25 bg-[#3d342a]/5 text-[#2c241c] hover:bg-[#3d342a]/10 font-semibold text-sm transition-all duration-300"
+                className="btn-pill-outline text-white"
               >
                 {tNav.chatWhatsApp}
               </a>
             </div>
-            </>
-            ) : (
-              <>
-                <h1 className="sr-only">
-                  {t.heroTitle} {t.heroTitleAccent}
-                </h1>
-                <HeroSlideContent copy={heroAltSlides[heroSlide - 1]} flipArrow={flipArrow} />
-              </>
-            )}
             </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-14 md:py-20 bg-blush/10 border-b border-border/60">
+      {/* ── What We Make: heading row, then a light product slider ── */}
+      <section className="py-20 md:py-28 bg-blush/50 overflow-hidden">
         <div className={PAGE_CONTAINER}>
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose mb-3">
-              {t.catalogEyebrow}
-            </p>
-            <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-4 text-foreground">
-              {t.catalogTitle}
-            </h2>
-            <p className={`text-lg text-foreground/90 font-light leading-relaxed ${bodyText} !max-w-2xl mx-auto`}>
-              {t.catalogIntro}
-            </p>
+          <div data-aos="fade-up" className="grid gap-6 lg:grid-cols-12 lg:items-end mb-12 md:mb-14">
+            <div className="lg:col-span-6">
+              <p className="eyebrow mb-4">{t.catalogEyebrow}</p>
+              <h2 className="text-[2.4rem] sm:text-5xl lg:text-[3.6rem] font-bold leading-[1.02] tracking-[-0.025em]">
+                {t.catalogTitle}
+              </h2>
+            </div>
+            <div className="lg:col-span-5 lg:col-start-8">
+              <p className={`text-lg ${bodyText} mb-6`}>{t.catalogIntro}</p>
+              <Link href={localizedPathForLocale("/products", locale)} className="btn-pill">
+                {t.catalogLink}
+                <ArrowRight className={`w-4 h-4 ${flipArrow ? "rotate-180" : ""}`} />
+              </Link>
+            </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
-            {catalogProductCards.map(({ slug, image, title, description }) => {
+
+          <DragCarousel
+            autoScroll
+            trackClassName="pb-2 bleed-end"
+          >
+            {catalogProductCards.map(({ slug, image, title, description }, i) => {
               const productUrl = localizedPathForLocale(`/products/${slug}`, locale);
               return (
-                <article
+                <Link
                   key={title}
-                  className="flex flex-col h-full rounded-2xl bg-card border border-border shadow-sm overflow-hidden card-lift hover:shadow-md hover:border-rose/20 transition-all duration-200 group"
+                  href={productUrl}
+                  draggable={false}
+                  data-aos="fade-up"
+                  data-aos-delay={String(Math.min(i, 4) * 150)}
+                  className="product-tile group snap-start shrink-0 w-[72vw] max-w-[18.5rem] sm:w-[17rem] lg:w-[18.5rem] flex flex-col rounded-[1.25rem] bg-card p-3 transition-shadow duration-300 hover:shadow-[0_24px_48px_-24px_hsl(var(--ink)/0.35)]"
                 >
-                  <Link href={productUrl} className="block overflow-hidden">
+                  <span className="img-zoom relative block aspect-square overflow-hidden rounded-[0.9rem] bg-blush">
                     {image ? (
                       <Image
                         src={image.src}
                         alt={image.alt}
-                        width={image.width}
-                        height={image.height}
+                        fill
+                        sizes="300px"
                         loading="lazy"
-                        className="w-full h-auto object-cover aspect-square group-hover:scale-104 transition-transform duration-500"
+                        draggable={false}
+                        className="object-cover"
                       />
                     ) : (
-                      <span className="flex aspect-square w-full items-center justify-center bg-muted text-sm font-light text-muted-foreground/60">
+                      <span className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
                         {locale === "fr" ? "Photo bientôt disponible" : locale === "ar" ? "الصورة قريباً" : "Photo coming soon"}
                       </span>
                     )}
-                  </Link>
-                  <div className="p-6 flex flex-col flex-grow">
-                    <Link href={productUrl}>
-                      <p className="text-base font-serif font-semibold text-foreground mb-2 group-hover:text-rose transition-colors">
-                        {title}
-                      </p>
-                    </Link>
-                    <p className={`text-sm leading-relaxed flex-grow text-foreground/85 font-light mb-4`}>
-                      {description}
-                    </p>
-                    <Link
-                      href={productUrl}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose hover:underline mt-auto pt-2 border-t border-border/50"
-                    >
-                      <span>
-                        {locale === "fr" ? "Voir les détails" : locale === "ar" ? "عرض التفاصيل" : "View product details"}
+                    <span className="absolute top-3 start-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold tabular-nums text-ink">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  </span>
+                  <span className="flex flex-1 flex-col px-3 pt-5 pb-3">
+                    <span className="text-lg font-bold tracking-[-0.01em] text-foreground leading-snug mb-2 group-hover:text-rose-dark transition-colors">
+                      {title}
+                    </span>
+                    <span className="text-[15px] leading-[1.45] text-muted-foreground line-clamp-2 mb-5">{description}</span>
+                    <span className="mt-auto flex items-center justify-between border-t border-border pt-4">
+                      <span className="text-sm font-bold text-foreground">
+                        {locale === "fr" ? "Voir le produit" : locale === "ar" ? "عرض المنتج" : "View product"}
                       </span>
-                      <ArrowRight className={`w-3.5 h-3.5 ${flipArrow ? "rotate-180" : ""}`} />
-                    </Link>
-                  </div>
-                </article>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blush text-rose-dark transition-colors duration-300 group-hover:bg-rose group-hover:text-white">
+                        <ArrowRight className={`h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 ${flipArrow ? "rotate-180" : ""}`} />
+                      </span>
+                    </span>
+                  </span>
+                </Link>
               );
             })}
-          </div>
-          {businessFacts.carrierOils ? (
-            <p className={`mt-8 text-sm max-w-2xl mx-auto ${bodyText}`}>
-              <strong className="font-semibold text-foreground">{t.carrierOilsLabel}</strong>{" "}
-              {businessFacts.carrierOils}
-            </p>
+          </DragCarousel>
+
+          {businessFacts.carrierOils || businessFacts.essentialOils ? (
+            <div className="mt-10 max-w-3xl" data-aos="fade-up">
+              {businessFacts.carrierOils ? (
+                <p className={`text-sm ${bodyText}`}>
+                  <strong className="font-semibold text-foreground">{t.carrierOilsLabel}</strong>{" "}
+                  {businessFacts.carrierOils}
+                </p>
+              ) : null}
+              {businessFacts.essentialOils ? (
+                <p className={`mt-3 text-sm ${bodyText}`}>
+                  <strong className="font-semibold text-foreground">{t.essentialOilsLabel}</strong>{" "}
+                  {businessFacts.essentialOils}
+                </p>
+              ) : null}
+            </div>
           ) : null}
-          {businessFacts.essentialOils ? (
-            <p className={`mt-3 text-sm max-w-2xl mx-auto ${bodyText}`}>
-              <strong className="font-semibold text-foreground">{t.essentialOilsLabel}</strong>{" "}
-              {businessFacts.essentialOils}
-            </p>
-          ) : null}
-          <div className="mt-10">
-            <Link
-              href={localizedPathForLocale("/products", locale)}
-              className="inline-flex items-center gap-2 text-rose font-semibold hover:underline"
-            >
-              {t.catalogLink}
-              <ArrowRight className={`w-4 h-4 ${flipArrow ? "rotate-180" : ""}`} />
-            </Link>
-          </div>
         </div>
       </section>
 
+      {/* ── O&3 "text + image": photo runs to the screen edge, text beside it ── */}
       <section className="py-16 md:py-24 bg-background">
         <div className={PAGE_CONTAINER}>
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-4">
-              {t.buyTitle}
-            </h2>
-            <p className={bodyText}>{t.buyIntro}</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            <div className="p-8 rounded-2xl bg-card border border-border shadow-sm hover:shadow-md hover:border-rose/30 transition-all duration-300 card-lift">
-              <div className="w-12 h-12 rounded-xl bg-rose/10 text-rose flex items-center justify-center mb-6">
-                <Droplet className="w-6 h-6" />
-              </div>
-              <p className="text-xl font-serif font-semibold mb-3 text-foreground">{t.buyBulkTitle}</p>
-              <p className={`mb-6 min-h-[60px] ${bodyText}`}>{t.buyBulkDesc}</p>
-              <div className="pt-6 border-t border-border/50">
-                <p className="text-sm font-semibold text-foreground mb-1">{t.buyBestFor}</p>
-                <p className={`text-sm ${bodyText}`}>{t.buyBulkBest}</p>
-              </div>
-            </div>
-
-            <div className="p-8 rounded-2xl bg-card border border-border shadow-sm hover:shadow-md hover:border-rose/30 transition-all duration-300 card-lift relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-rose to-gold"></div>
-              <div className="w-12 h-12 rounded-xl bg-rose/10 text-rose flex items-center justify-center mb-6">
-                <Package className="w-6 h-6" />
-              </div>
-              <p className="text-xl font-serif font-semibold mb-3 text-foreground">{t.buyRetailTitle}</p>
-              <p className={`mb-6 min-h-[60px] ${bodyText}`}>{t.buyRetailDesc}</p>
-              <div className="pt-6 border-t border-border/50">
-                <p className="text-sm font-semibold text-foreground mb-1">{t.buyBestFor}</p>
-                <p className={`text-sm ${bodyText}`}>{t.buyRetailBest}</p>
-              </div>
-            </div>
-
-            <div className="p-8 rounded-2xl bg-card border border-border shadow-sm hover:shadow-md hover:border-rose/30 transition-all duration-300 card-lift">
-              <div className="w-12 h-12 rounded-xl bg-rose/10 text-rose flex items-center justify-center mb-6">
-                <Tag className="w-6 h-6" />
-              </div>
-              <p className="text-xl font-serif font-semibold mb-3 text-foreground">{t.buyPlTitle}</p>
-              <p className={`mb-6 min-h-[60px] ${bodyText}`}>{t.buyPlDesc}</p>
-              <div className="pt-6 border-t border-border/50">
-                <p className="text-sm font-semibold text-foreground mb-1">{t.buyBestFor}</p>
-                <p className={`text-sm ${bodyText}`}>{t.buyPlBest}</p>
-              </div>
-            </div>
-          </div>
-          
-          <div className="mt-12 text-center">
-            <p className={`inline-block px-6 py-3 rounded-full bg-blush/20 ${bodyText}`}>
-              <span className="font-medium text-foreground me-1">{t.buyNotSure}</span>
-              <Link
-                href={localizedPathForLocale("/contact", locale)}
-                className="text-rose hover:underline font-medium"
-              >
-                {t.buyNotSureLink}
-              </Link>
-              {t.buyNotSureEnd}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 md:py-20 bg-background border-b border-border/60">
-        <div className={PAGE_CONTAINER}>
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose mb-3">
-              {t.partnersEyebrow}
-            </p>
-            <h2 className="text-3xl md:text-4xl font-serif font-semibold text-foreground">
-              {t.partnersTitle}
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
-            {t.audience.map((item, i) => {
-              const Icon = AUDIENCE_ICONS[i];
-              return (
-              <div
-                key={item.title}
-                className="flex h-full gap-5 items-start rounded-2xl bg-card border border-border p-8 shadow-sm card-lift hover:shadow-md transition-all duration-200"
-              >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-rose/10 text-rose">
-                  <Icon className="w-6 h-6" strokeWidth={1.75} aria-hidden />
-                </span>
-                <p className={`text-lg text-foreground/90 font-light leading-relaxed`}>
-                  <strong className="font-semibold text-foreground">{item.title}</strong>{" "}
-                  {item.text}
-                </p>
-              </div>
-            );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 md:py-24 bg-background">
-        <div className={PAGE_CONTAINER}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-stretch">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-6">
-                {t.factoryTitle}
-              </h2>
-              <p className={`${bodyText} mb-6`}>{t.factoryIntro}</p>
-              
-              <div className="space-y-3 mt-6 mb-8">
-                {t.factoryPoints.map((item, i) => {
-                  const Icon = FACTORY_ICONS[i];
-                  return (
-                  <div key={item.title} className="flex gap-4 p-4 rounded-2xl bg-card border border-border/40 shadow-sm hover:shadow-md hover:border-rose/30 transition-all duration-300 group">
-                    <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-rose/10 flex items-center justify-center text-rose group-hover:bg-rose group-hover:text-white group-hover:scale-105 group-hover:-rotate-3 transition-all duration-300">
-                      <Icon className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-foreground mb-1">{item.title}</p>
-                      <p className={`${bodyText} text-sm`}>{item.desc}</p>
-                    </div>
-                  </div>
-                );
-                })}
-              </div>
-
-              <div className="p-5 rounded-2xl bg-foreground/5 border border-foreground/10 flex items-start gap-3">
-                <Check className="w-5 h-5 text-rose shrink-0 mt-0.5" />
-                <p className="text-sm text-foreground/80 leading-relaxed font-medium">
-                  {t.factoryTip}
-                </p>
-              </div>
-            </div>
-            <div className="relative rounded-[2rem] overflow-hidden border border-border shadow-xl aspect-[4/3] min-h-[280px] lg:aspect-auto lg:min-h-[380px] lg:h-full">
+          <div data-aos="fade-up" className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+            <div className="media-frame bleed-start aspect-[3/2] lg:aspect-auto lg:h-full lg:min-h-[26rem]">
               <Image
                 src={homeImages.manufacturing.src}
                 alt={homeImages.manufacturing.alt}
                 fill
-                sizes="(max-width: 1024px) 100vw, 560px"
-                loading="lazy"
-                className="object-cover object-center scale-[1.03]"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 md:py-24 bg-background">
-        <div className={PAGE_CONTAINER}>
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-4">
-              {t.orderTitle}
-            </h2>
-            <p className={bodyText}>{t.orderIntro}</p>
-          </div>
-
-          <div className="flex flex-col gap-4 md:flex-row md:items-stretch md:gap-2 lg:gap-3">
-            {orderSteps.map((step, idx) => {
-              const Icon = step.icon;
-              return (
-                <Fragment key={idx}>
-                  <article
-                    className="relative flex flex-1 min-w-0 gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition-all duration-300 hover:border-rose/30 hover:shadow-md card-lift md:flex-col md:gap-0 md:p-4 md:text-center lg:p-5"
-                  >
-                    <div className="relative mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-rose/10 text-rose md:mx-auto md:mb-5 md:mt-0 lg:h-14 lg:w-14">
-                      <Icon className="h-6 w-6 lg:h-7 lg:w-7" strokeWidth={1.75} />
-                      <span className="absolute -top-2 -right-2 flex h-5 w-5 items-center justify-center rounded-full bg-rose text-[10px] font-bold text-white ring-2 ring-card lg:h-6 lg:w-6 lg:text-[11px]">
-                        {idx + 1}
-                      </span>
-                    </div>
-                    <p className={`flex-1 text-base md:flex-none ${bodyText}`}>
-                      <span className="mb-1 block font-semibold text-foreground text-[1.05rem] leading-snug md:mb-2 md:text-[0.95rem] lg:text-[1.05rem]">
-                        {step.title}
-                      </span>
-                      {step.detail ? (
-                        <span className="text-sm leading-relaxed md:text-[0.8rem] lg:text-[0.85rem]">
-                          {step.detail}
-                        </span>
-                      ) : null}
-                    </p>
-                  </article>
-                  {idx < orderSteps.length - 1 ? (
-                    <div
-                      className="hidden w-5 shrink-0 items-center justify-center self-center text-rose/30 md:flex lg:w-6"
-                      aria-hidden
-                    >
-                      <ArrowRight
-                        className={`h-5 w-5 lg:h-6 lg:w-6 ${flipArrow ? "rotate-180" : ""}`}
-                        strokeWidth={2}
-                      />
-                    </div>
-                  ) : null}
-                </Fragment>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-14 md:py-20 bg-background border-b border-border/60">
-        <div className={PAGE_CONTAINER}>
-          <div className="text-center mb-10 md:mb-12 max-w-2xl mx-auto">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose mb-3">
-              {t.docsEyebrow}
-            </p>
-            <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-4 text-foreground">
-              {t.docsTitle}
-            </h2>
-            <p className="text-lg text-foreground/90 font-light leading-relaxed">
-              {t.docsIntro}
-            </p>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 lg:items-stretch">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border shadow-md">
-              <Image
-                src={homeImages.qualityDocuments.src}
-                alt={homeImages.qualityDocuments.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 560px"
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 loading="lazy"
                 className="object-cover object-center"
               />
             </div>
-            <div className="flex flex-col gap-2.5 lg:gap-3 max-lg:justify-start lg:justify-between lg:min-h-full">
-              {documentItems.map(({ title, description, icon: Icon }) => (
-                <article
-                  key={title}
-                  className="flex gap-4 items-start rounded-2xl bg-card border border-border p-5 md:p-6 shadow-sm hover:shadow-md transition-shadow duration-200"
-                >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-rose/20 bg-secondary text-rose">
-                    <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
-                  </span>
-                  <div className="min-w-0 pt-0.5">
-                    <p className="text-base font-semibold text-foreground leading-snug mb-2">
-                      {title}
+            <div>
+              <h2 className="section-title font-bold mb-6">{t.factoryTitle}</h2>
+              <p className={`text-lg ${bodyText} mb-6`}>{t.factoryIntro}</p>
+              <ul className="mb-8 border-t border-border">
+                {t.factoryPoints.map((item, i) => (
+                  <li key={item.title} className="flex gap-4 py-4 border-b border-border">
+                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose/10 text-rose">
+                      <SiteIcon name={FACTORY_ICONS[i]} className="w-5 h-5" />
+                    </span>
+                    <p className={`text-base ${bodyText}`}>
+                      <strong className="block text-lg font-bold tracking-[-0.01em] text-foreground">{item.title}</strong>
+                      {item.desc}
                     </p>
-                    <p className={`text-sm leading-relaxed ${bodyText}`}>{description}</p>
-                  </div>
-                </article>
-              ))}
+                  </li>
+                ))}
+              </ul>
+              <p className="flex items-start gap-3 text-base text-foreground/85 leading-relaxed mb-8">
+                <Check className="w-5 h-5 text-rose shrink-0 mt-0.5" />
+                {t.factoryTip}
+              </p>
+              <Link href={localizedPathForLocale("/about", locale)} className="btn-pill">
+                {tNav.navAbout}
+                <ArrowRight className={`w-4 h-4 ${flipArrow ? "rotate-180" : ""}`} />
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
+      {/* ── text + image, reversed ── */}
       <section className="py-16 md:py-24 bg-background">
-        <div className={`${PAGE_CONTAINER} max-w-4xl mx-auto text-center`}>
-          <div className="w-16 h-16 mx-auto bg-rose/10 rounded-full flex items-center justify-center mb-6">
-            <Plane className="w-8 h-8 text-rose" />
+        <div className={PAGE_CONTAINER}>
+          <div data-aos="fade-up" className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
+            <div className="lg:order-2 media-frame bleed-end aspect-[3/2] lg:aspect-auto lg:h-full lg:min-h-[26rem]">
+              <Image
+                src={homeImages.qualityDocuments.src}
+                alt={homeImages.qualityDocuments.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                loading="lazy"
+                className="object-cover object-center"
+              />
+            </div>
+            <div className="lg:order-1">
+              <p className="eyebrow mb-4">{t.docsEyebrow}</p>
+              <h2 className="section-title font-bold mb-6">{t.docsTitle}</h2>
+              <p className={`text-lg ${bodyText} mb-6`}>{t.docsIntro}</p>
+              <ul className="border-t border-border">
+                {documentItems.map(({ title, description, icon }) => (
+                  <li key={title} className="flex gap-4 py-4 border-b border-border">
+                    <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose/10 text-rose">
+                      <SiteIcon name={icon} className="w-5 h-5" />
+                    </span>
+                    <p className={`text-base ${bodyText}`}>
+                      <strong className="block text-lg font-bold tracking-[-0.01em] text-foreground">{title}</strong>
+                      {description}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-6">
+        </div>
+      </section>
+
+      {/* ── O&3 "large quote": huge statement, photos breaking out of the grid ── */}
+      <section className="py-20 md:py-28 bg-background overflow-hidden">
+        <div className={PAGE_CONTAINER}>
+          <h2
+            data-aos="fade-up"
+            className="statement-title !text-foreground lg:text-end lg:ms-auto lg:max-w-[70%] mb-10 lg:-mb-16 relative z-10"
+          >
             {t.shippingTitle}
           </h2>
-          <p className={`text-lg ${bodyText}`}>
-            {t.shippingBody}
-            {businessFacts.shippingPortsIncoterms
-              ? ` ${businessFacts.shippingPortsIncoterms}`
-              : null}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-end">
+            <div data-aos="fade-up" className="lg:col-span-5 media-frame bleed-start aspect-[4/3]">
+              <Image
+                src={siteImages.benefitsGallery.palletShipment.src}
+                alt={siteImages.benefitsGallery.palletShipment.alt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                loading="lazy"
+                className="object-cover"
+              />
+            </div>
+            <div data-aos="fade-up" data-aos-delay="150" className="lg:col-span-4 lg:col-start-7 lg:pb-6">
+              <span className="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-rose text-white">
+                <SiteIcon name="low-moq" className="w-7 h-7" />
+              </span>
+              <p className={`text-lg ${bodyText} mb-8`}>
+                {t.shippingBody}
+                {businessFacts.shippingPortsIncoterms ? ` ${businessFacts.shippingPortsIncoterms}` : null}
+              </p>
+              <Link href={localizedPathForLocale("/contact", locale)} className="btn-pill">
+                {tNav.headerRequestQuote}
+                <ArrowRight className={`w-4 h-4 ${flipArrow ? "rotate-180" : ""}`} />
+              </Link>
+            </div>
+            <div
+              data-aos="fade-up"
+              data-aos-delay="300"
+              className="hidden lg:block lg:col-span-2 lg:col-start-11 lg:self-start lg:mt-24 media-frame bleed-end aspect-[3/4]"
+            >
+              <Image
+                src={siteImages.benefitsGallery.ibcContainer.src}
+                alt={siteImages.benefitsGallery.ibcContainer.alt}
+                fill
+                sizes="20vw"
+                loading="lazy"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Three ways to buy (dark, cards come in one after another) ── */}
+      <section className="theme-dark py-20 md:py-28">
+        <div className={PAGE_CONTAINER}>
+          <div data-aos="fade-up" className="grid gap-6 lg:grid-cols-2 lg:items-end mb-12 md:mb-14">
+            <h2 className="section-title font-bold">{t.buyTitle}</h2>
+            <p className={`text-lg ${bodyText}`}>{t.buyIntro}</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6">
+            {[
+              { icon: "argan-oil" as SiteIconName, title: t.buyBulkTitle, desc: t.buyBulkDesc, best: t.buyBulkBest },
+              { icon: "cream-jar" as SiteIconName, title: t.buyRetailTitle, desc: t.buyRetailDesc, best: t.buyRetailBest },
+              { icon: "private-label-bottles" as SiteIconName, title: t.buyPlTitle, desc: t.buyPlDesc, best: t.buyPlBest },
+            ].map((card, i) => (
+              <div
+                key={card.title}
+                data-aos="fade-up"
+                data-aos-delay={String(i * 300)}
+                className="flex flex-col p-8 md:p-9 rounded-[1.15rem] bg-card"
+              >
+                <span className="w-16 h-16 rounded-full bg-rose text-white flex items-center justify-center mb-7">
+                  <SiteIcon name={card.icon} className="w-8 h-8" />
+                </span>
+                <p className="text-2xl font-bold tracking-[-0.01em] mb-3 text-white">{card.title}</p>
+                <p className={`mb-6 flex-grow ${bodyText}`}>{card.desc}</p>
+                <div className="pt-5 border-t border-border">
+                  <p className="text-sm font-bold text-rose-light mb-1">{t.buyBestFor}</p>
+                  <p className={`text-sm ${bodyText}`}>{card.best}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p data-aos="fade-up" className={`mt-10 text-center ${bodyText}`}>
+            <span className="font-bold text-white me-1">{t.buyNotSure}</span>
+            <Link href={localizedPathForLocale("/contact", locale)} className="text-rose-light underline underline-offset-4 font-bold">
+              {t.buyNotSureLink}
+            </Link>
+            {t.buyNotSureEnd}
           </p>
         </div>
       </section>
 
-      <section className="py-16 md:py-24 bg-background">
-        <div className={`${PAGE_CONTAINER} max-w-3xl mx-auto`}>
-          <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-10 text-center">
+      {/* ── Who we work with (O&3 usps rhythm) ── */}
+      <section className="py-20 md:py-28 bg-background">
+        <div className={PAGE_CONTAINER}>
+          <div data-aos="fade-up" className="max-w-2xl mb-12 md:mb-14">
+            <p className="eyebrow mb-4">{t.partnersEyebrow}</p>
+            <h2 className="section-title font-bold">{t.partnersTitle}</h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+            {t.audience.map((item, i) => (
+              <div key={item.title} data-aos="fade-up" data-aos-delay={String(i * 150)}>
+                <SiteIcon name={AUDIENCE_ICONS[i]} className="w-14 h-14 text-rose mb-5" />
+                <p className="text-xl font-bold tracking-[-0.01em] text-rose-dark mb-2">{item.title}</p>
+                <p className={`text-base ${bodyText}`}>{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── How an order works ── */}
+      <section className="py-20 md:py-28 bg-blush/60">
+        <div className={PAGE_CONTAINER}>
+          <div data-aos="fade-up" className="text-center max-w-2xl mx-auto mb-14">
+            <h2 className="section-title font-bold mb-4">{t.orderTitle}</h2>
+            <p className={`text-lg ${bodyText}`}>{t.orderIntro}</p>
+          </div>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            {orderSteps.map((step, idx) => (
+              <li
+                key={idx}
+                data-aos="fade-up"
+                data-aos-delay={String(idx * 150)}
+                className="relative flex flex-col rounded-[1.15rem] bg-card p-6 lg:p-7"
+              >
+                <span className="text-[3.5rem] font-bold leading-none tracking-[-0.04em] text-rose/25 mb-4">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <SiteIcon name={step.icon} className="w-9 h-9 text-rose mb-4" />
+                <p className="text-lg font-bold tracking-[-0.01em] text-foreground leading-snug mb-2">{step.title}</p>
+                {step.detail ? <p className={`text-sm ${bodyText}`}>{step.detail}</p> : null}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ── FAQ ── */}
+      <section className="py-20 md:py-28 bg-background">
+        <div className={`${PAGE_CONTAINER} grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-20`}>
+          <h2 data-aos="fade-up" className="section-title font-bold lg:sticky lg:top-32 self-start">
             {t.faqTitle}
           </h2>
-          <div className="space-y-3">
+          <div data-aos="fade-up" data-aos-delay="150" className="border-t border-border">
             {faqItems.map((item) => (
-              <details
-                key={item.question}
-                className="group rounded-2xl border border-border bg-card overflow-hidden"
-              >
-                <summary className="cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-4">
-                  <span className="font-serif font-semibold text-foreground text-start text-base md:text-lg">
+              <details key={item.question} className="group border-b border-border">
+                <summary className="cursor-pointer list-none py-5 md:py-6 flex items-center justify-between gap-6">
+                  <span className="font-bold tracking-[-0.01em] text-foreground text-start text-lg md:text-xl group-hover:text-rose-dark transition-colors">
                     {item.question}
                   </span>
-                  <span className="text-rose text-xl leading-none" aria-hidden>
+                  <span className="faq-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-rose text-white text-xl leading-none" aria-hidden>
                     +
                   </span>
                 </summary>
-                <div className={`px-5 pb-5 text-sm md:text-base border-t border-border pt-4 ${bodyText}`}>
-                  {item.answer}
-                </div>
+                <div className={`pb-6 pe-14 text-base ${bodyText}`}>{item.answer}</div>
               </details>
             ))}
           </div>

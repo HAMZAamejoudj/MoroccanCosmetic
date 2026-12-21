@@ -50,24 +50,27 @@ export default function MoroccoFactoryMap({ ariaLabel }: { ariaLabel: string }) 
   return (
     <svg
       viewBox={MOROCCO_MAP_VIEWBOX}
-      className="w-full h-auto"
+      className="w-full h-auto text-white"
       role="img"
       aria-label={ariaLabel}
       direction="ltr"
     >
       <defs>
         <linearGradient id="mc-morocco-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="hsl(var(--rose))" stopOpacity="0.72" />
-          <stop offset="1" stopColor="hsl(var(--rose-dark))" stopOpacity="0.85" />
+          <stop offset="0" stopColor="hsl(var(--rose-light))" stopOpacity="0.95" />
+          <stop offset="1" stopColor="hsl(var(--rose))" stopOpacity="0.95" />
         </linearGradient>
       </defs>
 
-      {/* Neighbouring countries for context */}
+      {/* Neighbouring countries: outline only, no filled box */}
       <path
         d={MOROCCO_MAP_PATHS.neighbors}
-        className="fill-foreground/[0.05] stroke-foreground/15"
+        fill="none"
+        stroke="currentColor"
+        strokeOpacity={0.18}
         strokeWidth={1.5}
         strokeLinejoin="round"
+        strokeDasharray="2 6"
       />
 
       {/* Morocco */}
@@ -75,16 +78,17 @@ export default function MoroccoFactoryMap({ ariaLabel }: { ariaLabel: string }) 
         d={MOROCCO_MAP_PATHS.morocco}
         fill="url(#mc-morocco-fill)"
         stroke="#fff"
-        strokeWidth={3}
+        strokeOpacity={0.9}
+        strokeWidth={2.5}
         strokeLinejoin="round"
       />
 
       {/* Sea labels */}
-      <g className="fill-foreground/40" fontStyle="italic" letterSpacing="3">
-        <text x="70" y="470" fontSize="30">
+      <g fill="currentColor" fillOpacity={0.45} fontStyle="italic" letterSpacing="3">
+        <text x="70" y="470" fontSize="28">
           {l.atlantic}
         </text>
-        <text x="990" y="40" fontSize="26" textAnchor="end">
+        <text x="990" y="40" fontSize="24" textAnchor="end">
           {l.mediterranean}
         </text>
       </g>
@@ -97,11 +101,11 @@ export default function MoroccoFactoryMap({ ariaLabel }: { ariaLabel: string }) 
             key={`route-${key}`}
             d={`M${mx} ${my} Q${(mx + x) / 2 - 30} ${(my + y) / 2 - 25} ${x} ${y}`}
             fill="none"
-            stroke="hsl(var(--rose-dark))"
+            stroke="hsl(var(--ink))"
             strokeWidth={3}
             strokeDasharray="7 8"
             strokeLinecap="round"
-            opacity={0.75}
+            opacity={0.55}
           />
         );
       })}
@@ -111,18 +115,14 @@ export default function MoroccoFactoryMap({ ariaLabel }: { ariaLabel: string }) 
         const [x, y] = MOROCCO_MAP_CITIES[key];
         return (
           <g key={`port-${key}`}>
-            <circle cx={x} cy={y} r={8} fill="#fff" stroke="hsl(var(--rose-dark))" strokeWidth={4} />
+            <circle cx={x} cy={y} r={8} fill="#fff" stroke="hsl(var(--ink))" strokeWidth={4} />
             <text
               x={side === "start" ? x + 16 : x - 16}
               y={y + 10}
               textAnchor={side}
-              fontSize="30"
-              fontWeight={600}
-              className="fill-foreground/80"
-              paintOrder="stroke"
-              stroke="hsl(var(--background))"
-              strokeWidth={6}
-              strokeLinejoin="round"
+              fontSize="28"
+              fontWeight={700}
+              fill="hsl(var(--ink))"
             >
               {l.ports[key]}
             </text>
@@ -131,19 +131,19 @@ export default function MoroccoFactoryMap({ ariaLabel }: { ariaLabel: string }) 
       })}
 
       {/* Marrakech factory */}
-      <circle cx={mx} cy={my} r={34} fill="hsl(var(--rose))" opacity={0.22}>
-        <animate attributeName="r" values="18;40;18" dur="3s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.35;0;0.35" dur="3s" repeatCount="indefinite" />
+      <circle cx={mx} cy={my} r={34} fill="#fff" opacity={0.3}>
+        <animate attributeName="r" values="18;42;18" dur="3s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="0.45;0;0.45" dur="3s" repeatCount="indefinite" />
       </circle>
-      <circle cx={mx} cy={my} r={14} fill="#3d2e22" stroke="#fff" strokeWidth={5} />
-      <rect x={mx + 26} y={my - 27} rx={22} width={pillWidth} height={54} fill="#3d2e22" />
+      <circle cx={mx} cy={my} r={13} fill="hsl(var(--ink))" stroke="#fff" strokeWidth={5} />
+      <rect x={mx + 26} y={my - 27} rx={27} width={pillWidth} height={54} fill="#fff" />
       <text
         x={mx + 26 + pillWidth / 2}
         y={my + 10}
         textAnchor="middle"
-        fontSize="30"
+        fontSize="28"
         fontWeight={700}
-        fill="#fff"
+        fill="hsl(var(--ink))"
       >
         {l.marrakech}
       </text>

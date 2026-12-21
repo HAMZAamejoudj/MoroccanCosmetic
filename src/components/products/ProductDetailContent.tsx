@@ -4,22 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  BadgeCheck,
   BookOpen,
   Check,
   CheckCircle2,
   ChevronRight,
-  ClipboardList,
-  FileText,
-  Globe2,
   HelpCircle,
   Layers,
   MessageSquare,
-  Package,
-  ShieldCheck,
-  Tag,
-  Truck,
 } from "lucide-react";
+import { SiteIcon } from "@/components/ui/SiteIcon";
 import type { SiteLocale } from "@/i18n/locale";
 import type { ProductCatalogItem, ProductLocalizedData } from "@/lib/products";
 import { getWhatsAppUrl } from "@/config/siteConfig";
@@ -491,7 +484,7 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Left: Image Showcase */}
             <div className="lg:col-span-5 flex flex-col gap-4">
-              <div className="relative aspect-square w-full rounded-3xl overflow-hidden bg-muted border border-border shadow-md group">
+              <div className="relative aspect-square w-full rounded-[1.5rem] overflow-hidden bg-muted border border-border shadow-md group">
                 {product.image ? (
                   <Image
                     src={product.image.src}
@@ -503,28 +496,28 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
                     className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-muted-foreground/60 text-sm font-light">
+                  <div className="w-full h-full flex items-center justify-center text-muted-foreground/60 text-sm">
                   {locale === "fr" ? "Photo bientôt disponible" : locale === "ar" ? "الصورة قريباً" : "Photo coming soon"}
                 </div>
                 )}
               </div>
 
               {/* Trust Indicators */}
-              <div className="grid grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-card border border-border text-center">
+              <div className="grid grid-cols-3 gap-2.5 p-3.5 rounded-[1.25rem] bg-card border border-border text-center">
                 <div className="flex flex-col items-center gap-1">
-                  <Globe2 className="w-5 h-5 text-rose" />
+                  <SiteIcon name="organic" className="w-6 h-6 text-rose" />
                   <span className="text-[11px] font-medium text-foreground/80 leading-tight">
                     {locale === "fr" ? "Export 40+ Pays" : locale === "ar" ? "تصدير عالمي" : "Export 40+ Countries"}
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-1 border-x border-border/60">
-                  <FileText className="w-5 h-5 text-rose" />
+                  <SiteIcon name="certified" className="w-6 h-6 text-rose" />
                   <span className="text-[11px] font-medium text-foreground/80 leading-tight">
                     {locale === "fr" ? "COA & FDS Inclus" : locale === "ar" ? "شهادة COA و MSDS" : "COA & MSDS Ready"}
                   </span>
                 </div>
                 <div className="flex flex-col items-center gap-1">
-                  <Truck className="w-5 h-5 text-rose" />
+                  <SiteIcon name="private-label-bottles" className="w-6 h-6 text-rose" />
                   <span className="text-[11px] font-medium text-foreground/80 leading-tight">
                     {locale === "fr" ? "Vrac & OEM" : locale === "ar" ? "جملة وعلامة خاصة" : "Bulk & OEM"}
                   </span>
@@ -543,27 +536,27 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
                 </span>
               </div>
 
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-foreground mb-3 leading-tight">
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.01em] text-foreground mb-3 leading-tight">
                 {product.title}
               </h1>
 
-              <p className="text-base md:text-lg text-rose/90 font-serif italic mb-4">
+              <p className="text-base md:text-lg text-rose-dark font-semibold mb-4">
                 {product.subtitle}
               </p>
 
-              <p className="text-base text-foreground/85 font-light leading-relaxed mb-6">
+              <p className="text-base text-foreground/85 leading-relaxed mb-6">
                 {product.shortDescription}
               </p>
 
               {/* Key Highlights In Hero */}
-              <div className="mb-6 p-4 rounded-2xl bg-card border border-border shadow-sm">
-                <p className="text-xs font-semibold uppercase tracking-wider text-rose mb-3">
+              <div className="mb-6 p-4 rounded-[1.25rem] bg-card border border-border shadow-sm">
+                <p className="eyebrow mb-4">
                   {locale === "fr" ? "Points Forts & Caractéristiques" : locale === "ar" ? "أبرز مميزات وخصائص المنتج" : "Key Product Highlights"}
                 </p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs md:text-sm text-foreground/85">
                   {product.keyBenefits.map((b, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-rose shrink-0 mt-0.5" />
                       <span className="leading-snug">
                         <strong className="font-semibold text-foreground">{b.title}: </strong>
                         <span className="text-muted-foreground">{b.description}</span>
@@ -574,7 +567,7 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
               </div>
 
               {/* Fast Spec Box - Full Text Without Truncation */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-4 rounded-2xl bg-muted/25 border border-border mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-4 rounded-[1.25rem] bg-muted/25 border border-border mb-6">
                 <div className="flex flex-col">
                   <span className="text-xs text-muted-foreground block mb-0.5">{ui.originLabel}</span>
                   <span className="text-xs font-semibold text-foreground leading-snug">{product.origin}</span>
@@ -599,7 +592,7 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 h-12 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-all duration-300 shadow-md hover:shadow-lg"
+                  className="inline-flex items-center justify-center gap-2.5 h-12 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-all duration-300 shadow-md hover:shadow-lg"
                 >
                   <MessageSquare className="w-4 h-4" />
                   {ui.inquireWhatsApp}
@@ -607,7 +600,7 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
 
                 <Link
                   href={localizedPathForLocale("/contact", locale)}
-                  className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-xl border border-rose/30 bg-rose/5 hover:bg-rose hover:text-white text-rose font-semibold text-sm transition-all duration-300"
+                  className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full border border-rose/30 bg-rose/5 hover:bg-rose hover:text-white text-rose font-bold text-sm transition-all duration-300"
                 >
                   {ui.requestQuote}
                   <ArrowRight className={`w-4 h-4 ${flip ? "rotate-180" : ""}`} />
@@ -617,18 +610,18 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
               {/* Botanical & Regulatory Tags */}
               <div className="pt-5 border-t border-border flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1.5 font-medium text-foreground">
-                  <Check className="w-4 h-4 text-emerald-600" />
+                  <Check className="w-4 h-4 text-rose" />
                   INCI: {product.inciName}
                 </span>
                 {product.casNumber && (
                   <span className="flex items-center gap-1.5">
-                    <Check className="w-4 h-4 text-emerald-600" />
+                    <Check className="w-4 h-4 text-rose" />
                     CAS: {product.casNumber}
                   </span>
                 )}
                 {product.hsCode && (
                   <span className="flex items-center gap-1.5">
-                    <Check className="w-4 h-4 text-emerald-600" />
+                    <Check className="w-4 h-4 text-rose" />
                     HS Code: {product.hsCode}
                   </span>
                 )}
@@ -639,18 +632,18 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
       </section>
 
       {/* Overview & Story Section */}
-      <section className="py-12 md:py-16 bg-blush/10 border-y border-border/60">
+      <section className="py-12 md:py-16 bg-blush/60">
         <div className={PAGE_CONTAINER}>
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-8">
-              <span className="text-xs font-semibold uppercase tracking-widest text-rose">
+              <span className="eyebrow">
                 {product.title}
               </span>
-              <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground mt-2">
+              <h2 className="text-2xl md:text-3xl font-bold mt-2">
                 {ui.overviewTitle}
               </h2>
             </div>
-            <div className="space-y-4 text-base leading-relaxed text-foreground/85 font-light">
+            <div className="space-y-4 text-base leading-relaxed text-foreground/85">
               {product.longDescription.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
@@ -663,10 +656,10 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
       <section className="py-14 md:py-20">
         <div className={PAGE_CONTAINER}>
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-semibold uppercase tracking-widest text-rose">
+            <span className="eyebrow">
               {locale === "fr" ? "Efficacité & Actifs" : locale === "ar" ? "الفعالية والنتائج" : "Efficacy & Actives"}
             </span>
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mt-2">
+            <h2 className="section-title font-bold mt-2">
               {ui.benefitsTitle}
             </h2>
           </div>
@@ -675,17 +668,17 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
             {product.keyBenefits.map((benefit, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-card border border-border shadow-sm hover:border-rose/30 transition-colors"
+                className="p-6 rounded-[1.25rem] bg-card border border-border shadow-sm hover:border-rose/30 transition-colors"
               >
                 <div className="flex items-start gap-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-rose/10 text-rose flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-full bg-rose/10 text-rose flex items-center justify-center shrink-0 mt-0.5">
                     <CheckCircle2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-serif font-semibold text-foreground mb-1.5">
+                    <h3 className="text-lg font-bold text-foreground mb-1.5">
                       {benefit.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground font-light leading-relaxed">
+                    <p className="text-sm text-muted-foreground leading-relaxed">
                       {benefit.description}
                     </p>
                   </div>
@@ -697,19 +690,19 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
       </section>
 
       {/* Technical Specifications Table */}
-      <section className="py-12 md:py-16 bg-muted/30 border-y border-border/60">
+      <section className="py-12 md:py-16 bg-muted/50">
         <div className={PAGE_CONTAINER}>
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-10">
-              <span className="text-xs font-semibold uppercase tracking-widest text-rose">
+              <span className="eyebrow">
                 {locale === "fr" ? "Données Techniques" : locale === "ar" ? "البيانات الفنية" : "Technical Data"}
               </span>
-              <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground mt-2">
+              <h2 className="text-2xl md:text-3xl font-bold mt-2">
                 {ui.specsTitle}
               </h2>
             </div>
 
-            <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-sm">
+            <div className="rounded-[1.25rem] border border-border bg-card overflow-hidden shadow-sm">
               <div className="divide-y divide-border">
                 {product.specifications.map((spec, idx) => (
                   <div
@@ -721,7 +714,7 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
                     <span className="font-semibold text-foreground sm:col-span-1">
                       {spec.label}
                     </span>
-                    <span className="text-muted-foreground sm:col-span-2 font-light mt-1 sm:mt-0">
+                    <span className="text-muted-foreground sm:col-span-2 mt-1 sm:mt-0">
                       {spec.value}
                     </span>
                   </div>
@@ -737,10 +730,10 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
         <div className={PAGE_CONTAINER}>
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-10">
-              <span className="text-xs font-semibold uppercase tracking-widest text-rose">
+              <span className="eyebrow">
                 {locale === "fr" ? "Formulation & Rituels" : locale === "ar" ? "التركيبات والتصنيع" : "Formulation & Rituals"}
               </span>
-              <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground mt-2">
+              <h2 className="text-2xl md:text-3xl font-bold mt-2">
                 {ui.appsTitle}
               </h2>
             </div>
@@ -761,32 +754,32 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
       </section>
 
       {/* Packaging & Supply Options (Bulk vs Private Label) */}
-      <section className="py-14 md:py-20 bg-blush/10 border-y border-border/60">
+      <section className="theme-dark py-20 md:py-24">
         <div className={PAGE_CONTAINER}>
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-semibold uppercase tracking-widest text-rose">
+            <span className="eyebrow">
               {locale === "fr" ? "Solutions B2B" : locale === "ar" ? "حلول التوريد والتعبئة" : "B2B Solutions"}
             </span>
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mt-2">
+            <h2 className="section-title font-bold mt-2">
               {ui.packagingTitle}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {/* Bulk Card */}
-            <div className="p-8 rounded-3xl bg-card border border-border shadow-sm flex flex-col h-full">
-              <div className="w-12 h-12 rounded-2xl bg-rose/10 text-rose flex items-center justify-center mb-6">
-                <Package className="w-6 h-6" />
+            <div className="p-8 rounded-[1.5rem] bg-card border border-border shadow-sm flex flex-col h-full">
+              <div className="w-12 h-12 rounded-full bg-rose/10 text-rose flex items-center justify-center mb-6">
+                <SiteIcon name="low-moq" className="w-7 h-7" />
               </div>
-              <h3 className="text-xl font-serif font-bold text-foreground mb-2">
+              <h3 className="text-xl font-bold text-foreground mb-2">
                 {ui.bulkHeading}
               </h3>
-              <p className="text-xs text-rose font-semibold uppercase tracking-wider mb-5">
+              <p className="eyebrow mb-5">
                 {ui.moqBulkLabel}: {product.moq.bulk}
               </p>
               <ul className="space-y-3 mb-8 flex-grow">
                 {product.packagingOptions.bulk.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-sm text-muted-foreground font-light">
+                  <li key={idx} className="flex items-start gap-2.5 text-sm text-muted-foreground">
                     <Check className="w-4 h-4 text-rose shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
@@ -796,7 +789,7 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 h-11 rounded-xl border border-rose/30 bg-rose/5 text-rose hover:bg-rose hover:text-white font-semibold text-sm transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 h-11 rounded-full border border-rose/30 bg-rose/5 text-rose hover:bg-rose hover:text-white font-bold text-sm transition-all"
               >
                 {ui.inquireWhatsApp}
                 <ArrowRight className={`w-3.5 h-3.5 ${flip ? "rotate-180" : ""}`} />
@@ -804,20 +797,19 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
             </div>
 
             {/* Private Label Card */}
-            <div className="p-8 rounded-3xl bg-card border border-border shadow-sm flex flex-col h-full relative overflow-hidden">
-              <div className="absolute top-0 start-0 w-full h-1 bg-gradient-to-r from-rose to-amber-600" />
-              <div className="w-12 h-12 rounded-2xl bg-rose/10 text-rose flex items-center justify-center mb-6">
-                <Tag className="w-6 h-6" />
+            <div className="p-8 rounded-[1.5rem] bg-card border border-border shadow-sm flex flex-col h-full relative overflow-hidden">
+              <div className="w-12 h-12 rounded-full bg-rose/10 text-rose flex items-center justify-center mb-6">
+                <SiteIcon name="private-label-bottles" className="w-7 h-7" />
               </div>
-              <h3 className="text-xl font-serif font-bold text-foreground mb-2">
+              <h3 className="text-xl font-bold text-foreground mb-2">
                 {ui.plHeading}
               </h3>
-              <p className="text-xs text-rose font-semibold uppercase tracking-wider mb-5">
+              <p className="eyebrow mb-5">
                 {ui.moqPlLabel}: {product.moq.privateLabel}
               </p>
               <ul className="space-y-3 mb-8 flex-grow">
                 {product.packagingOptions.privateLabel.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-sm text-muted-foreground font-light">
+                  <li key={idx} className="flex items-start gap-2.5 text-sm text-muted-foreground">
                     <Check className="w-4 h-4 text-rose shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
@@ -825,7 +817,7 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
               </ul>
               <Link
                 href={localizedPathForLocale("/private-label-moroccan-cosmetics", locale)}
-                className="w-full inline-flex items-center justify-center gap-2 h-11 rounded-xl bg-rose hover:bg-rose/90 text-white font-semibold text-sm transition-all shadow-sm"
+                className="w-full inline-flex items-center justify-center gap-2 h-11 rounded-full bg-rose hover:bg-rose/90 text-white font-bold text-sm transition-all shadow-sm"
               >
                 {locale === "fr" ? "Découvrir la Marque Blanche" : locale === "ar" ? "خدمات العلامة الخاصة" : "Explore Private Label"}
                 <ArrowRight className={`w-3.5 h-3.5 ${flip ? "rotate-180" : ""}`} />
@@ -840,10 +832,10 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
         <div className={PAGE_CONTAINER}>
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-8">
-              <span className="text-xs font-semibold uppercase tracking-widest text-rose">
+              <span className="eyebrow">
                 {locale === "fr" ? "Sécurité & Export" : locale === "ar" ? "السلامة والتصدير" : "Safety & Export"}
               </span>
-              <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground mt-2">
+              <h2 className="text-2xl md:text-3xl font-bold mt-2">
                 {ui.qualityTitle}
               </h2>
             </div>
@@ -854,7 +846,7 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
                   key={idx}
                   className="flex items-center gap-3 p-4 rounded-xl bg-card border border-border shadow-sm"
                 >
-                  <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
+                  <SiteIcon name="quality-verified" className="w-5 h-5 text-emerald-600" />
                   <span className="text-xs md:text-sm text-foreground/90 font-medium">{cert}</span>
                 </div>
               ))}
@@ -865,14 +857,14 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
 
       {/* Product Specific FAQ Section */}
       {product.faqs && product.faqs.length > 0 && (
-        <section className="py-14 md:py-20 bg-muted/20 border-y border-border/60">
+        <section className="py-14 md:py-20 bg-muted/50">
           <div className={PAGE_CONTAINER}>
             <div className="max-w-3xl mx-auto">
               <div className="text-center mb-12">
-                <span className="text-xs font-semibold uppercase tracking-widest text-rose">
+                <span className="eyebrow">
                   {ui.faqTitle}
                 </span>
-                <h2 className="text-3xl font-serif font-bold text-foreground mt-2">
+                <h2 className="section-title font-bold mt-2">
                   {locale === "fr" ? "Foire Aux Questions" : locale === "ar" ? "الأسئلة الأكثر تكراراً" : "Got Questions?"}
                 </h2>
               </div>
@@ -881,7 +873,7 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
                 {product.faqs.map((faq, idx) => (
                   <div
                     key={idx}
-                    className="p-6 rounded-2xl bg-card border border-border shadow-sm"
+                    className="p-6 rounded-[1.25rem] bg-card border border-border shadow-sm"
                   >
                     <div className="flex items-start gap-3">
                       <HelpCircle className="w-5 h-5 text-rose shrink-0 mt-0.5" />
@@ -889,7 +881,7 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
                         <h3 className="text-base font-semibold text-foreground mb-2">
                           {faq.question}
                         </h3>
-                        <p className="text-sm text-muted-foreground font-light leading-relaxed">
+                        <p className="text-sm text-muted-foreground leading-relaxed">
                           {faq.answer}
                         </p>
                       </div>
@@ -904,10 +896,10 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
 
       {/* Related Sourcing Guide & Expert Insights Section */}
       {guide && (
-        <section className="py-14 md:py-18 bg-blush/15 border-b border-border/60">
+        <section className="py-14 md:py-18 bg-blush/60">
           <div className={PAGE_CONTAINER}>
             <div className="max-w-4xl mx-auto">
-              <div className="p-8 md:p-10 rounded-3xl bg-card border border-rose/25 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+              <div className="p-8 md:p-10 rounded-[1.5rem] bg-card border border-rose/25 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
                 <div className="space-y-3 flex-1">
                   <div className="flex items-center gap-2">
                     <span className="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-rose/10 text-rose border border-rose/20">
@@ -918,7 +910,7 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
                       {guide.readTime}
                     </span>
                   </div>
-                  <h2 className="text-2xl md:text-3xl font-serif font-bold text-foreground leading-snug">
+                  <h2 className="text-2xl md:text-3xl font-bold leading-snug">
                     <Link
                       href={localizedPathForLocale(`/blog/${guide.slug}`, locale)}
                       className="hover:text-rose transition-colors"
@@ -926,14 +918,14 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
                       {guide.title[locale]}
                     </Link>
                   </h2>
-                  <p className="text-sm md:text-base text-muted-foreground font-light leading-relaxed">
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
                     {guide.desc[locale]}
                   </p>
                 </div>
                 <div className="shrink-0 w-full md:w-auto">
                   <Link
                     href={localizedPathForLocale(`/blog/${guide.slug}`, locale)}
-                    className="inline-flex w-full md:w-auto items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-rose hover:bg-rose-dark text-white font-semibold text-sm transition-all shadow-md shadow-rose/20 hover:scale-103"
+                    className="inline-flex w-full md:w-auto items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-rose hover:bg-rose-dark text-white font-bold text-sm transition-all shadow-md shadow-rose/20 hover:scale-103"
                   >
                     <span>
                       {locale === "fr"
@@ -956,10 +948,10 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
         <section className="py-16 md:py-24">
           <div className={PAGE_CONTAINER}>
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs font-semibold uppercase tracking-widest text-rose">
+              <span className="eyebrow">
                 {locale === "fr" ? "Catalogue Marocain" : locale === "ar" ? "كتالوج المستحضرات" : "Moroccan Catalog"}
               </span>
-              <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mt-2">
+              <h2 className="section-title font-bold mt-2">
                 {ui.relatedTitle}
               </h2>
             </div>
@@ -968,7 +960,7 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
               {relatedProducts.map((rel) => (
                 <article
                   key={rel.slug}
-                  className="flex flex-col h-full rounded-2xl bg-card border border-border shadow-sm overflow-hidden hover:shadow-md hover:border-rose/30 transition-all duration-300"
+                  className="flex flex-col h-full rounded-[1.25rem] bg-card border border-border shadow-sm overflow-hidden hover:shadow-md hover:border-rose/30 transition-all duration-300"
                 >
                   <Link
                     href={localizedPathForLocale(`/products/${rel.slug}`, locale)}
@@ -991,11 +983,11 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
                     </span>
                     <Link
                       href={localizedPathForLocale(`/products/${rel.slug}`, locale)}
-                      className="text-lg font-serif font-semibold text-foreground hover:text-rose transition-colors mb-2"
+                      className="text-lg font-bold text-foreground hover:text-rose transition-colors mb-2"
                     >
                       {rel.title}
                     </Link>
-                    <p className="text-sm text-muted-foreground font-light leading-relaxed mb-6 flex-grow">
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-grow">
                       {rel.shortDescription}
                     </p>
                     <Link
@@ -1014,16 +1006,16 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
       )}
 
       {/* Bottom Wholesale CTA Section */}
-      <section className="py-16 md:py-20 bg-gradient-to-br from-rose/10 via-blush/20 to-background border-t border-border/80">
+      <section className="py-20 md:py-24 bg-blush/70">
         <div className={PAGE_CONTAINER}>
           <div className="max-w-3xl mx-auto text-center">
-            <span className="w-12 h-12 rounded-2xl bg-rose/15 text-rose inline-flex items-center justify-center mb-6">
-              <ClipboardList className="w-6 h-6" />
+            <span className="w-16 h-16 rounded-full bg-rose text-white inline-flex items-center justify-center mb-6">
+              <SiteIcon name="fast-quote" className="w-8 h-8" />
             </span>
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
+            <h2 className="section-title font-bold mb-4">
               {ui.ctaTitle}
             </h2>
-            <p className="text-base md:text-lg text-muted-foreground font-light leading-relaxed mb-8">
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-8">
               {ui.ctaDesc}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -1031,14 +1023,14 @@ export default function ProductDetailContent({ product, relatedProducts, locale 
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 px-8 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-all shadow-md"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 px-8 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-all shadow-md"
               >
                 <MessageSquare className="w-4 h-4" />
                 {ui.ctaWhatsApp}
               </a>
               <Link
                 href={localizedPathForLocale("/contact", locale)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-8 rounded-xl bg-rose hover:bg-rose/90 text-white font-semibold text-sm transition-all shadow-md"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-8 rounded-full bg-rose hover:bg-rose/90 text-white font-bold text-sm transition-all shadow-md"
               >
                 {ui.ctaContact}
                 <ArrowRight className={`w-4 h-4 ${flip ? "rotate-180" : ""}`} />

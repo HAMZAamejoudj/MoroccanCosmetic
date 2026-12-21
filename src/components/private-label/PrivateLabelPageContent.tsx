@@ -6,57 +6,13 @@ import Image from "next/image";
 
 import Link from "next/link";
 
-import type { LucideIcon } from "lucide-react";
-
 import {
-
   ArrowRight,
-
-  Beaker,
-
-  Box,
-
   Check,
-
   CheckCircle2,
-
-  Cog,
-
-  Cylinder,
-
-  Droplets,
-
-  Factory,
-
-  FileCheck,
-
-  FlaskConical,
-
-  Flower2,
-
-  Gift,
-
   MessageSquare,
-
-  MessageSquareText,
-
-  Mountain,
-
-  Package,
-
-  PackageCheck,
-
-  Palette,
-
-  Plane,
-
-  ShoppingBag,
-
-  Tag,
-
-  Truck,
-
 } from "lucide-react";
+import { SiteIcon, type SiteIconName } from "@/components/ui/SiteIcon";
 
 import { businessFacts } from "@/config/businessFacts";
 
@@ -84,7 +40,7 @@ const m = siteImages.manufacture;
 
 
 
-const bodyText = "text-muted-foreground font-light leading-relaxed";
+const bodyText = "text-muted-foreground leading-relaxed";
 
 
 
@@ -109,57 +65,32 @@ const MANUFACTURE_CATEGORY_KEYS = [
 const MANUFACTURE_CATEGORY_META: Record<
 
   (typeof MANUFACTURE_CATEGORY_KEYS)[number],
-
-  { icon: LucideIcon; image: string }
-
+  { icon: SiteIconName; image: string }
 > = {
-
-  pureOils: { icon: Droplets, image: siteImages.benefitsGallery.arganBottles.src },
-
-  blackSoap: { icon: Droplets, image: siteImages.catalog.blackSoap.src },
-
-  ghassoulClay: { icon: Mountain, image: siteImages.catalog.ghassoulClay.src },
-
-  floralWaters: { icon: Flower2, image: siteImages.catalog.roseWater.src },
-
-  botanicalPowders: { icon: Package, image: siteImages.catalog.nilaPowder.src },
-
-  hammamKits: { icon: Gift, image: m.hammamKits },
-
+  pureOils: { icon: "argan-oil", image: siteImages.benefitsGallery.arganBottles.src },
+  blackSoap: { icon: "skin-care", image: siteImages.catalog.blackSoap.src },
+  ghassoulClay: { icon: "organic", image: siteImages.catalog.ghassoulClay.src },
+  floralWaters: { icon: "botanical-oil", image: siteImages.catalog.roseWater.src },
+  botanicalPowders: { icon: "cream-jar", image: siteImages.catalog.nilaPowder.src },
+  hammamKits: { icon: "facial-spa", image: m.hammamKits },
 };
 
-
-
-const TIMELINE_ICONS: LucideIcon[] = [
-
-  MessageSquareText,
-
-  Beaker,
-
-  Palette,
-
-  FileCheck,
-
-  Cog,
-
-  Plane,
-
+const TIMELINE_ICONS: SiteIconName[] = [
+  "fast-quote",
+  "formulation-lab",
+  "private-label-bottles",
+  "certified",
+  "quality-verified",
+  "low-moq",
 ];
 
-
-
 interface ManufactureCategory {
-
   key: (typeof MANUFACTURE_CATEGORY_KEYS)[number];
   title: string;
-
   subtitle: string;
-
   description: string;
-
   options: string[];
-
-  icon: LucideIcon;
+  icon: SiteIconName;
 
   badge: string;
 
@@ -235,7 +166,7 @@ function PrivateLabelCtaButtons({ className }: { className?: string }) {
 
         href={localizedPathForLocale("/contact", locale)}
 
-        className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-rose text-white hover:bg-rose-dark font-semibold text-sm shadow-md hover:shadow-lg hover:shadow-rose/25 transition-all duration-300 btn-glow"
+        className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-rose text-white hover:bg-rose-dark font-bold text-sm shadow-md hover:shadow-lg hover:shadow-rose/25 transition-all duration-300 btn-glow"
 
       >
 
@@ -253,7 +184,7 @@ function PrivateLabelCtaButtons({ className }: { className?: string }) {
 
         rel="noopener noreferrer"
 
-        className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full border border-border bg-card hover:bg-muted text-foreground font-semibold text-sm transition-all duration-300 shadow-sm"
+        className="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full border border-border bg-card hover:bg-muted text-foreground font-bold text-sm transition-all duration-300 shadow-sm"
 
       >
 
@@ -304,116 +235,61 @@ export default function PrivateLabelPageContent() {
       effort: t.serviceTiers.whiteLabel.effort,
 
       moq: moqFor(businessFacts.privateLabelMoq.whiteLabel),
-
-      icon: Tag,
-
+      icon: "private-label-bottles" as SiteIconName,
       features: t.serviceTiers.whiteLabel.features,
-
     },
-
     {
-
       name: t.serviceTiers.privateLabel.name,
-
       highlight: false,
-
       tag: t.serviceTiers.privateLabel.tag,
-
       description: t.serviceTiers.privateLabel.description,
-
       effort: t.serviceTiers.privateLabel.effort,
-
       moq: moqFor(businessFacts.privateLabelMoq.privateLabel),
-
-      icon: PackageCheck,
-
+      icon: "certified" as SiteIconName,
       features: t.serviceTiers.privateLabel.features,
-
     },
-
     {
-
       name: t.serviceTiers.oem.name,
-
       highlight: false,
-
       tag: t.serviceTiers.oem.tag,
-
       description: t.serviceTiers.oem.description,
-
       effort: t.serviceTiers.oem.effort,
-
       moq: moqFor(businessFacts.privateLabelMoq.oem),
-
-      icon: FlaskConical,
-
+      icon: "formulation-lab" as SiteIconName,
       features: t.serviceTiers.oem.features,
-
     },
-
   ];
-
-
 
   const sizesPrefix = t.packaging.availableSizesPrefix;
 
-
-
   const packagingOptions = [
-
     {
-
       title: t.packaging.bottles.title,
-
-      icon: Droplets,
-
+      icon: "argan-oil" as SiteIconName,
       desc: t.packaging.bottles.desc,
-
       detail: businessFacts.packagingSizes.bottles
-
         ? `${sizesPrefix} ${businessFacts.packagingSizes.bottles}`
-
         : t.packaging.bottles.standardDetail,
-
     },
-
     {
-
       title: t.packaging.jars.title,
-
-      icon: Cylinder,
-
+      icon: "cream-jar" as SiteIconName,
       desc: t.packaging.jars.desc,
-
       detail: businessFacts.packagingSizes.jars
-
         ? `${sizesPrefix} ${businessFacts.packagingSizes.jars}`
-
         : t.packaging.jars.standardDetail,
-
     },
-
     {
-
       title: t.packaging.pouches.title,
-
-      icon: ShoppingBag,
-
+      icon: "organic" as SiteIconName,
       desc: t.packaging.pouches.desc,
-
       detail: businessFacts.packagingSizes.pouches
-
         ? `${sizesPrefix} ${businessFacts.packagingSizes.pouches}`
-
         : t.packaging.pouches.standardDetail,
-
     },
-
     {
-
       title: t.packaging.boxes.title,
-
-      icon: Box,
+      icon: "low-moq" as SiteIconName,
 
       desc: t.packaging.boxes.desc,
 
@@ -430,8 +306,7 @@ export default function PrivateLabelPageContent() {
 
 
   const timelineItems = t.timeline.steps.map((step, index) => {
-
-    const Icon = TIMELINE_ICONS[index] ?? MessageSquareText;
+    const iconName = TIMELINE_ICONS[index] ?? "fast-quote";
 
     let body: string;
 
@@ -454,9 +329,7 @@ export default function PrivateLabelPageContent() {
       step: step.step,
 
       title: step.title,
-
-      icon: Icon,
-
+      icon: iconName,
       body,
 
     };
@@ -471,7 +344,7 @@ export default function PrivateLabelPageContent() {
 
       {/* HERO SECTION */}
 
-      <section className="relative py-12 md:py-20 bg-gradient-to-b from-blush/20 via-background to-background">
+      <section className="theme-dark page-hero py-16 md:py-24">
 
         <div className={PAGE_CONTAINER}>
 
@@ -495,7 +368,7 @@ export default function PrivateLabelPageContent() {
 
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose/10 border border-rose/20 text-rose text-xs font-semibold uppercase tracking-wider mb-5">
 
-                <Factory className="w-3.5 h-3.5" />
+                <SiteIcon name="organic" className="w-4 h-4" />
 
                 <span>{t.hero.badge}</span>
 
@@ -503,17 +376,17 @@ export default function PrivateLabelPageContent() {
 
 
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-serif font-bold text-foreground leading-[1.14] mb-5 tracking-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.01em] text-foreground leading-[1.14] mb-5">
 
                 {t.hero.titleBefore}
 
-                <span className="text-rose">{t.hero.titleHighlight}</span>
+                <span className="text-rose-light">{t.hero.titleHighlight}</span>
 
               </h1>
 
 
 
-              <p className="text-base sm:text-lg text-foreground/85 font-light leading-relaxed mb-8">
+              <p className="text-base sm:text-lg text-foreground/85 leading-relaxed mb-8">
 
                 {t.hero.description}
 
@@ -529,7 +402,7 @@ export default function PrivateLabelPageContent() {
 
             <div className="lg:col-span-5">
 
-              <div className="relative rounded-3xl overflow-hidden border border-border bg-card shadow-lg group">
+              <div className="relative rounded-[1.25rem] overflow-hidden group">
 
                 <div className="aspect-[4/3] sm:aspect-[16/11] relative">
 
@@ -563,19 +436,19 @@ export default function PrivateLabelPageContent() {
 
 
 
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-20 md:py-28 bg-background">
 
         <div className={PAGE_CONTAINER}>
 
           <div className="text-center max-w-3xl mx-auto mb-14">
 
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose mb-3">
+            <p className="eyebrow mb-4">
 
               {t.serviceTiers.eyebrow}
 
             </p>
 
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
+            <h2 className="section-title font-bold mb-4">
 
               {t.serviceTiers.title}
 
@@ -590,16 +463,13 @@ export default function PrivateLabelPageContent() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
 
             {serviceTiers.map((tier) => {
-
-              const Icon = tier.icon;
-
               return (
 
                 <div
 
                   key={tier.name}
 
-                  className={`flex flex-col rounded-3xl border transition-all duration-300 p-7 lg:p-8 relative ${
+                  className={`flex flex-col rounded-[1.5rem] border transition-all duration-300 p-7 lg:p-8 relative ${
 
                     tier.highlight
 
@@ -625,10 +495,8 @@ export default function PrivateLabelPageContent() {
 
                   <div className="flex items-center justify-between mb-6">
 
-                    <div className="w-14 h-14 rounded-2xl bg-rose/15 text-rose flex items-center justify-center">
-
-                      <Icon className="w-7 h-7" strokeWidth={2.5} />
-
+                    <div className="w-14 h-14 rounded-full bg-rose/15 text-rose flex items-center justify-center">
+                      <SiteIcon name={tier.icon} className="w-7 h-7" />
                     </div>
 
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground px-3 py-1 rounded-full bg-muted">
@@ -641,7 +509,7 @@ export default function PrivateLabelPageContent() {
 
 
 
-                  <h3 className="font-serif font-bold text-2xl text-foreground mb-3">{tier.name}</h3>
+                  <h3 className="font-bold text-2xl text-foreground mb-3">{tier.name}</h3>
 
                   <p className="text-sm sm:text-base text-foreground/85 font-medium leading-relaxed mb-6">
 
@@ -713,19 +581,19 @@ export default function PrivateLabelPageContent() {
 
 
 
-      <section className="py-16 md:py-24 bg-blush/10">
+      <section className="py-20 md:py-28 bg-blush/60">
 
         <div className={PAGE_CONTAINER}>
 
           <div className="text-center max-w-3xl mx-auto mb-14">
 
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose mb-3">
+            <p className="eyebrow mb-4">
 
               {t.manufacture.eyebrow}
 
             </p>
 
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
+            <h2 className="section-title font-bold mb-4">
 
               {t.manufacture.title}
 
@@ -745,7 +613,7 @@ export default function PrivateLabelPageContent() {
 
                 key={cat.title}
 
-                className="group flex flex-col rounded-3xl bg-card border border-border/80 shadow-sm hover:shadow-xl hover:border-rose/40 transition-all duration-300 overflow-hidden"
+                className="group flex flex-col rounded-[1.5rem] bg-card border border-border/80 shadow-sm hover:shadow-xl hover:border-rose/40 transition-all duration-300 overflow-hidden"
 
               >
 
@@ -771,7 +639,7 @@ export default function PrivateLabelPageContent() {
 
                   <div className="absolute bottom-3.5 left-4 right-4 text-white">
 
-                    <h3 className="font-serif font-bold text-xl drop-shadow-sm text-white mb-0.5">{cat.title}</h3>
+                    <h3 className="font-bold text-xl drop-shadow-sm text-white mb-0.5">{cat.title}</h3>
 
                     <p className="text-xs font-medium text-rose-200/90 tracking-wide">{cat.subtitle}</p>
 
@@ -783,7 +651,7 @@ export default function PrivateLabelPageContent() {
 
                 <div className="flex flex-col flex-1 p-6">
 
-                  <p className="text-xs sm:text-sm text-foreground/80 font-light leading-relaxed mb-5">
+                  <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed mb-5">
 
                     {cat.description}
 
@@ -865,7 +733,7 @@ export default function PrivateLabelPageContent() {
 
           <div className="mt-12 text-center">
 
-            <p className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border shadow-xs text-sm text-foreground font-light">
+            <p className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-card border border-border shadow-xs text-sm text-foreground">
 
               <span>{t.manufacture.ctaQuestion}</span>
 
@@ -885,19 +753,19 @@ export default function PrivateLabelPageContent() {
 
 
 
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-20 md:py-28 bg-background">
 
         <div className={PAGE_CONTAINER}>
 
           <div className="text-center max-w-3xl mx-auto mb-14">
 
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose mb-3">
+            <p className="eyebrow mb-4">
 
               {t.responsibilities.eyebrow}
 
             </p>
 
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
+            <h2 className="section-title font-bold mb-4">
 
               {t.responsibilities.title}
 
@@ -911,15 +779,15 @@ export default function PrivateLabelPageContent() {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
 
-            <div className="rounded-3xl border border-border bg-card p-8 lg:p-10 shadow-sm">
+            <div className="rounded-[1.5rem] border border-border bg-card p-8 lg:p-10 shadow-sm">
 
               <div className="flex items-center gap-3 mb-6">
 
                 <div>
 
-                  <h3 className="font-serif font-bold text-2xl text-foreground">{t.responsibilities.youDecideTitle}</h3>
+                  <h3 className="font-bold text-2xl text-foreground">{t.responsibilities.youDecideTitle}</h3>
 
-                  <p className="text-xs text-muted-foreground font-light">{t.responsibilities.youDecideSubtitle}</p>
+                  <p className="text-xs text-muted-foreground">{t.responsibilities.youDecideSubtitle}</p>
 
                 </div>
 
@@ -931,7 +799,7 @@ export default function PrivateLabelPageContent() {
 
                 {t.responsibilities.youDecide.map((item, idx) => (
 
-                  <div key={idx} className="flex gap-3.5 p-4 rounded-2xl bg-card border border-border/60 shadow-2xs">
+                  <div key={idx} className="flex gap-3.5 p-4 rounded-[1.25rem] bg-card border border-border/60 shadow-2xs">
 
                     <CheckCircle2 className="w-5 h-5 text-rose shrink-0 mt-0.5" />
 
@@ -939,7 +807,7 @@ export default function PrivateLabelPageContent() {
 
                       <h4 className="text-sm font-semibold text-foreground mb-0.5">{item.title}</h4>
 
-                      <p className="text-xs text-muted-foreground font-light leading-relaxed">{item.desc}</p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
 
                     </div>
 
@@ -953,15 +821,15 @@ export default function PrivateLabelPageContent() {
 
 
 
-            <div className="rounded-3xl border border-border bg-card p-8 lg:p-10 shadow-sm">
+            <div className="rounded-[1.5rem] border border-border bg-card p-8 lg:p-10 shadow-sm">
 
               <div className="flex items-center gap-3 mb-6">
 
                 <div>
 
-                  <h3 className="font-serif font-bold text-2xl text-foreground">{t.responsibilities.weHandleTitle}</h3>
+                  <h3 className="font-bold text-2xl text-foreground">{t.responsibilities.weHandleTitle}</h3>
 
-                  <p className="text-xs text-muted-foreground font-light">{t.responsibilities.weHandleSubtitle}</p>
+                  <p className="text-xs text-muted-foreground">{t.responsibilities.weHandleSubtitle}</p>
 
                 </div>
 
@@ -973,7 +841,7 @@ export default function PrivateLabelPageContent() {
 
                 {t.responsibilities.weHandle.map((item, idx) => (
 
-                  <div key={idx} className="flex gap-3.5 p-4 rounded-2xl bg-card border border-border/60 shadow-2xs">
+                  <div key={idx} className="flex gap-3.5 p-4 rounded-[1.25rem] bg-card border border-border/60 shadow-2xs">
 
                     <CheckCircle2 className="w-5 h-5 text-rose shrink-0 mt-0.5" />
 
@@ -981,7 +849,7 @@ export default function PrivateLabelPageContent() {
 
                       <h4 className="text-sm font-semibold text-foreground mb-0.5">{item.title}</h4>
 
-                      <p className="text-xs text-muted-foreground font-light leading-relaxed">{item.desc}</p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
 
                     </div>
 
@@ -1001,19 +869,19 @@ export default function PrivateLabelPageContent() {
 
 
 
-      <section className="py-16 md:py-24 bg-blush/10">
+      <section className="theme-dark py-20 md:py-28">
 
         <div className={PAGE_CONTAINER}>
 
           <div className="text-center max-w-3xl mx-auto mb-14">
 
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose mb-3">
+            <p className="eyebrow mb-4">
 
               {t.timeline.eyebrow}
 
             </p>
 
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
+            <h2 className="section-title font-bold mb-4">
 
               {t.timeline.title}
 
@@ -1028,34 +896,29 @@ export default function PrivateLabelPageContent() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
             {timelineItems.map((item) => {
-
-              const Icon = item.icon;
-
               return (
 
                 <div
 
                   key={item.step}
 
-                  className="flex flex-col p-7 rounded-3xl bg-card border border-border shadow-sm hover:shadow-md transition-all duration-300 relative group"
+                  className="flex flex-col p-7 rounded-[1.5rem] bg-card border border-border shadow-sm hover:shadow-md transition-all duration-300 relative group"
 
                 >
 
                   <div className="mb-5">
 
-                    <div className="w-12 h-12 rounded-2xl bg-rose/10 text-rose flex items-center justify-center group-hover:bg-rose group-hover:text-white transition-colors duration-300">
-
-                      <Icon className="w-6 h-6" strokeWidth={1.75} />
-
+                    <div className="w-12 h-12 rounded-full bg-rose/10 text-rose flex items-center justify-center group-hover:bg-rose group-hover:text-white transition-colors duration-300">
+                      <SiteIcon name={item.icon} className="w-6 h-6" />
                     </div>
 
                   </div>
 
 
 
-                  <h3 className="font-serif font-bold text-xl text-foreground mb-2">{item.title}</h3>
+                  <h3 className="font-bold text-xl text-foreground mb-2">{item.title}</h3>
 
-                  <p className="text-sm text-foreground/80 font-light leading-relaxed mt-auto">
+                  <p className="text-sm text-foreground/80 leading-relaxed mt-auto">
 
                     {item.body}
 
@@ -1083,19 +946,19 @@ export default function PrivateLabelPageContent() {
 
 
 
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-20 md:py-28 bg-background">
 
         <div className={PAGE_CONTAINER}>
 
           <div className="text-center max-w-3xl mx-auto mb-14">
 
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose mb-3">
+            <p className="eyebrow mb-4">
 
               {t.packaging.eyebrow}
 
             </p>
 
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
+            <h2 className="section-title font-bold mb-4">
 
               {t.packaging.title}
 
@@ -1110,22 +973,15 @@ export default function PrivateLabelPageContent() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
             {packagingOptions.map((pkg) => {
-
-              const Icon = pkg.icon;
-
               return (
-
-                <div key={pkg.title} className="p-7 rounded-3xl bg-card border border-border shadow-sm flex flex-col">
-
-                  <div className="w-12 h-12 rounded-2xl bg-rose/10 text-rose flex items-center justify-center mb-5">
-
-                    <Icon className="w-6 h-6" strokeWidth={1.75} />
-
+                <div key={pkg.title} className="p-7 rounded-[1.5rem] bg-card border border-border shadow-sm flex flex-col">
+                  <div className="w-12 h-12 rounded-full bg-rose/10 text-rose flex items-center justify-center mb-5">
+                    <SiteIcon name={pkg.icon} className="w-6 h-6" />
                   </div>
 
-                  <h3 className="font-serif font-bold text-xl text-foreground mb-2">{pkg.title}</h3>
+                  <h3 className="font-bold text-xl text-foreground mb-2">{pkg.title}</h3>
 
-                  <p className="text-sm text-foreground/80 font-light leading-relaxed mb-4">{pkg.desc}</p>
+                  <p className="text-sm text-foreground/80 leading-relaxed mb-4">{pkg.desc}</p>
 
                   <div className="mt-auto pt-4 border-t border-border/50 text-xs font-medium text-rose">
 
@@ -1147,11 +1003,11 @@ export default function PrivateLabelPageContent() {
 
 
 
-      <section className="py-16 md:py-24 bg-blush/10">
+      <section className="py-20 md:py-28 bg-blush/60">
 
         <div className={PAGE_CONTAINER}>
 
-          <div className="max-w-5xl mx-auto rounded-3xl bg-card border border-border p-8 md:p-12 shadow-sm">
+          <div className="max-w-5xl mx-auto rounded-[1.5rem] bg-card border border-border p-8 md:p-12 shadow-sm">
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
 
@@ -1159,19 +1015,19 @@ export default function PrivateLabelPageContent() {
 
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose/10 text-rose text-xs font-semibold uppercase tracking-wider mb-4">
 
-                  <FileCheck className="w-3.5 h-3.5" />
+                  <SiteIcon name="certified" className="w-4 h-4" />
 
                   <span>{t.compliance.badge}</span>
 
                 </div>
 
-                <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
+                <h2 className="section-title font-bold mb-4">
 
                   {t.compliance.title}
 
                 </h2>
 
-                <p className="text-sm md:text-base text-foreground/85 font-light leading-relaxed mb-6">
+                <p className="text-sm md:text-base text-foreground/85 leading-relaxed mb-6">
 
                   {t.compliance.description}
 
@@ -1183,7 +1039,7 @@ export default function PrivateLabelPageContent() {
 
                   {t.compliance.items.map((item) => (
 
-                    <div key={item} className="flex items-center gap-3 text-sm text-foreground/90 font-light">
+                    <div key={item} className="flex items-center gap-3 text-sm text-foreground/90">
 
                       <CheckCircle2 className="w-4 h-4 text-rose shrink-0" />
 
@@ -1201,7 +1057,7 @@ export default function PrivateLabelPageContent() {
 
               <div className="lg:col-span-5 flex flex-col gap-3">
 
-                <div className="p-5 rounded-2xl bg-muted/60 border border-border text-center">
+                <div className="p-5 rounded-[1.25rem] bg-muted/60 border border-border text-center">
 
                   <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
 
@@ -1213,7 +1069,7 @@ export default function PrivateLabelPageContent() {
 
                 </div>
 
-                <div className="p-5 rounded-2xl bg-muted/60 border border-border text-center">
+                <div className="p-5 rounded-[1.25rem] bg-muted/60 border border-border text-center">
 
                   <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
 
@@ -1225,7 +1081,7 @@ export default function PrivateLabelPageContent() {
 
                 </div>
 
-                <div className="p-5 rounded-2xl bg-muted/60 border border-border text-center">
+                <div className="p-5 rounded-[1.25rem] bg-muted/60 border border-border text-center">
 
                   <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block mb-1">
 
@@ -1249,19 +1105,19 @@ export default function PrivateLabelPageContent() {
 
 
 
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-20 md:py-28 bg-background">
 
         <div className={PAGE_CONTAINER}>
 
           <div className="text-center max-w-3xl mx-auto mb-14">
 
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose mb-3">
+            <p className="eyebrow mb-4">
 
               {t.mistakes.eyebrow}
 
             </p>
 
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
+            <h2 className="section-title font-bold mb-4">
 
               {t.mistakes.title}
 
@@ -1281,11 +1137,11 @@ export default function PrivateLabelPageContent() {
 
                 key={idx}
 
-                className="w-full md:w-[calc(50%-1.25rem)] lg:w-[31%] max-w-[400px] p-6 lg:p-7 rounded-3xl bg-card border border-border shadow-sm flex flex-col hover:border-rose/30 transition-colors"
+                className="w-full md:w-[calc(50%-1.25rem)] lg:w-[31%] max-w-[400px] p-6 lg:p-7 rounded-[1.5rem] bg-card border border-border shadow-sm flex flex-col hover:border-rose/30 transition-colors"
 
               >
 
-                <h3 className="font-serif font-bold text-base text-foreground leading-snug mb-3">
+                <h3 className="font-bold text-base text-foreground leading-snug mb-3">
 
                   {item.title}
 
@@ -1293,7 +1149,7 @@ export default function PrivateLabelPageContent() {
 
 
 
-                <p className="text-sm text-muted-foreground font-light leading-relaxed mb-6">
+                <p className="text-sm text-muted-foreground leading-relaxed mb-6">
 
                   {item.body}
 
@@ -1323,19 +1179,19 @@ export default function PrivateLabelPageContent() {
 
       {faqItems.length > 0 && (
 
-        <section className="py-16 md:py-24 bg-blush/10">
+        <section className="py-20 md:py-28 bg-blush/60">
 
           <div className={PAGE_CONTAINER}>
 
             <div className="text-center max-w-3xl mx-auto mb-14">
 
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose mb-3">
+              <p className="eyebrow mb-4">
 
                 {t.faq.eyebrow}
 
               </p>
 
-              <h2 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
+              <h2 className="section-title font-bold mb-4">
 
                 {t.faq.title}
 
@@ -1355,7 +1211,7 @@ export default function PrivateLabelPageContent() {
 
                   key={faq.question}
 
-                  className="group rounded-2xl border border-border bg-card overflow-hidden shadow-2xs transition-all duration-200"
+                  className="group rounded-[1.25rem] border border-border bg-card overflow-hidden shadow-2xs transition-all duration-200"
 
                 >
 
@@ -1371,7 +1227,7 @@ export default function PrivateLabelPageContent() {
 
                   </summary>
 
-                  <div className="px-6 pb-6 text-sm md:text-base text-foreground/80 font-light leading-relaxed border-t border-border/50 pt-4">
+                  <div className="px-6 pb-6 text-sm md:text-base text-foreground/80 leading-relaxed border-t border-border/50 pt-4">
 
                     {faq.answer}
 

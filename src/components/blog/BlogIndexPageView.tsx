@@ -3,7 +3,6 @@ import { getNamespace } from "@/i18n/getMessages";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BlogIndexClient from "@/components/blog/BlogIndexClient";
-import BlogIndexHero from "@/components/blog/BlogIndexHero";
 import { getAllPosts } from "@/lib/blog";
 import { canonicalUrlForLocale } from "@/lib/localePaths";
 import { siteConfig } from "@/config/siteConfig";
@@ -67,9 +66,18 @@ export default function BlogIndexPageView({ locale }: { locale: SiteLocale }) {
 
       <Header />
 
-      <main className="pt-20 md:pt-28 pb-20 md:pb-28">
-        <BlogIndexHero />
-        <BlogIndexClient posts={posts} />
+      <main className="pt-20 md:pt-24 pb-16 md:pb-20">
+        <BlogIndexClient
+          posts={posts.map(({ slug, title, excerpt, date, readingTime, image, category }) => ({
+            slug,
+            title,
+            excerpt,
+            date,
+            readingTime,
+            image,
+            category,
+          }))}
+        />
       </main>
 
       <Footer />

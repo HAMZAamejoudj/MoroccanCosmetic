@@ -216,7 +216,7 @@ function parsePost(fileContents: string, copy: BlogRendererCopy, locale: SiteLoc
           <div class="my-10 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-rose/10 via-blush/20 to-background border border-rose/20 text-foreground flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
             <div class="space-y-1.5 text-center md:text-left">
               <span class="text-xs font-semibold uppercase tracking-wider text-rose">${copy.midCtaEyebrow}</span>
-              <p class="font-serif text-xl sm:text-2xl font-semibold text-foreground leading-snug">${copy.midCtaTitle}</p>
+              <p class="font-bold text-xl sm:text-2xl text-foreground leading-snug">${copy.midCtaTitle}</p>
               <p class="text-sm text-muted-foreground font-light">${copy.midCtaDesc}</p>
             </div>
             <a href="${privateLabelUrl}" class="blog-cta-btn shrink-0 inline-flex items-center justify-center px-6 py-3 rounded-xl bg-rose !text-white font-semibold text-sm hover:bg-rose-dark hover:!text-white transition-all shadow-md shadow-rose/20 hover:scale-105">
@@ -228,12 +228,12 @@ function parsePost(fileContents: string, copy: BlogRendererCopy, locale: SiteLoc
     }
 
     if (depth === 2) {
-      return `<h2 id="${id}" class="text-2xl sm:text-3xl font-serif font-semibold text-foreground mt-12 mb-4 pt-4 scroll-mt-24 border-t border-border/40 first:border-t-0 first:pt-0">${text}</h2>${extraHtml}`;
+      return `<h2 id="${id}" class="text-2xl sm:text-3xl font-bold text-foreground mt-12 mb-4 pt-4 scroll-mt-24 border-t border-border/40 first:border-t-0 first:pt-0">${text}</h2>${extraHtml}`;
     }
     if (depth === 3) {
-      return `<h3 id="${id}" class="text-xl font-serif font-semibold text-foreground mt-8 mb-3 pt-2 scroll-mt-24">${text}</h3>`;
+      return `<h3 id="${id}" class="text-xl font-bold text-foreground mt-8 mb-3 pt-2 scroll-mt-24">${text}</h3>`;
     }
-    return `<h${depth} class="font-serif font-semibold text-foreground mt-6 mb-3">${text}</h${depth}>`;
+    return `<h${depth} class="font-bold text-foreground mt-6 mb-3">${text}</h${depth}>`;
   };
 
   renderer.paragraph = function (this: any, token: any) {
@@ -245,7 +245,7 @@ function parsePost(fileContents: string, copy: BlogRendererCopy, locale: SiteLoc
       return `
         <div class="my-10 p-6 sm:p-8 rounded-2xl bg-card border border-border shadow-md text-foreground flex flex-col sm:flex-row items-center justify-between gap-6">
           <div class="space-y-1 text-center sm:text-left">
-            <h4 class="font-serif font-semibold text-xl text-foreground">${copy.inlineQuoteTitle}</h4>
+            <h4 class="font-bold text-xl text-foreground">${copy.inlineQuoteTitle}</h4>
             <p class="text-sm text-muted-foreground font-light">${copy.inlineQuoteDesc}</p>
           </div>
           <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3 w-full sm:w-auto shrink-0">

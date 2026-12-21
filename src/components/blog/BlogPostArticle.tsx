@@ -63,21 +63,21 @@ export default function BlogPostArticle({ en, fr, ar, related }: BlogPostArticle
             <MobileToc headings={post.headings} />
 
             <div
-              className="max-w-none text-[18px] leading-[1.75] text-foreground/90 font-light [&_p_a]:text-rose [&_p_a]:font-medium [&_p_a:hover]:text-rose-dark [&_li_a]:text-rose [&_li_a]:font-medium [&_a.blog-cta-btn]:no-underline [&_strong]:font-semibold [&_strong]:text-foreground [&_img]:rounded-2xl [&_img]:shadow-sm [&_img]:my-8 [&_img]:border [&_img]:border-border [&_blockquote]:border-l-4 [&_blockquote]:border-rose/30 [&_blockquote]:pl-6 [&_blockquote]:italic [&_blockquote]:my-8"
+              className="max-w-none text-[18px] leading-[1.75] text-foreground/90 [&_p_a]:text-rose [&_p_a]:font-medium [&_p_a:hover]:text-rose-dark [&_li_a]:text-rose [&_li_a]:font-medium [&_a.blog-cta-btn]:no-underline [&_strong]:font-semibold [&_strong]:text-foreground [&_img]:rounded-[1.25rem] [&_img]:shadow-sm [&_img]:my-8 [&_img]:border [&_img]:border-border [&_blockquote]:border-l-4 [&_blockquote]:border-rose/30 [&_blockquote]:pl-6 [&_blockquote]:italic [&_blockquote]:my-8"
               dangerouslySetInnerHTML={{ __html: post.contentHtml }}
             />
 
             <BlogPostMobileCta />
 
-            <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-card border border-border shadow-xs flex flex-col sm:flex-row items-center sm:items-start gap-5">
-              <div className="w-14 h-14 rounded-full bg-rose/10 border border-rose/20 text-rose flex items-center justify-center font-serif font-semibold text-xl shrink-0">
+            <div className="mt-14 p-6 sm:p-8 rounded-[1.25rem] bg-card border border-border shadow-xs flex flex-col sm:flex-row items-center sm:items-start gap-5">
+              <div className="w-14 h-14 rounded-full bg-rose/10 border border-rose/20 text-rose flex items-center justify-center font-bold text-xl shrink-0">
                 MC
               </div>
               <div className="space-y-2 text-center sm:text-left">
-                <h3 className="font-serif font-semibold text-lg text-foreground">
+                <h3 className="font-bold text-lg text-foreground">
                   {t.writtenBy} {post.author}
                 </h3>
-                <p className="text-sm text-muted-foreground font-light leading-relaxed">{t.authorBio}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{t.authorBio}</p>
               </div>
             </div>
           </article>
@@ -91,8 +91,8 @@ export default function BlogPostArticle({ en, fr, ar, related }: BlogPostArticle
           <div className="container-wide px-4 md:px-8 max-w-7xl mx-auto">
             <div className="flex items-center justify-between mb-10">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-rose">{t.continueReading}</span>
-                <h2 className="text-2xl sm:text-3xl font-serif font-semibold text-foreground mt-1">{t.relatedGuides}</h2>
+                <span className="eyebrow">{t.continueReading}</span>
+                <h2 className="text-2xl sm:text-3xl font-bold mt-1">{t.relatedGuides}</h2>
               </div>
               <Link
                 href="/blog/"
@@ -112,7 +112,7 @@ export default function BlogPostArticle({ en, fr, ar, related }: BlogPostArticle
                 return (
                   <article
                     key={rel.slug}
-                    className="group flex flex-col bg-card rounded-2xl border border-border shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+                    className="group flex flex-col bg-card rounded-[1.25rem] border border-border shadow-xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300 overflow-hidden"
                   >
                     <Link
                       href={`/blog/${rel.slug}/`}
@@ -128,10 +128,10 @@ export default function BlogPostArticle({ en, fr, ar, related }: BlogPostArticle
                       />
                     </Link>
                     <div className="p-5 flex flex-col flex-1">
-                      <h3 className="text-base font-serif font-semibold text-foreground mb-2 group-hover:text-rose transition-colors line-clamp-2">
+                      <h3 className="text-base font-bold text-foreground mb-2 group-hover:text-rose transition-colors line-clamp-2">
                         <Link href={`/blog/${rel.slug}/`}>{relMeta.title}</Link>
                       </h3>
-                      <p className="text-xs text-muted-foreground font-light line-clamp-2 mb-4">{relMeta.excerpt}</p>
+                      <p className="text-xs text-muted-foreground line-clamp-2 mb-4">{relMeta.excerpt}</p>
                       <Link
                         href={`/blog/${rel.slug}/`}
                         className="mt-auto inline-flex items-center gap-1 text-xs font-semibold text-rose hover:text-rose-dark"

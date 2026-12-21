@@ -29,80 +29,95 @@ export default function LatestGuidesSection({
 
   if (posts.length === 0) return null;
 
+  const items = posts.map((post) => {
+    const { title, excerpt } = localizedBlogPost(post.slug, tBlog, {
+      title: post.title,
+      excerpt: post.excerpt,
+    });
+    return { post, title, excerpt, href: localizedPath(`/blog/${post.slug}`, locale) };
+  });
+  const [lead, ...rest] = items;
+
   return (
-    <section className="py-16 md:py-24 bg-blush/10 border-t border-b border-border/60">
+    <section className="theme-dark py-20 md:py-28">
       <div className={PAGE_CONTAINER}>
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div data-aos="fade-up" className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rose mb-2">
-              {t.guidesEyebrow}
-            </p>
-            <h2 className="text-3xl md:text-4xl font-serif font-semibold text-foreground">
-              {t.guidesTitle}
-            </h2>
+            <p className="eyebrow mb-4">{t.guidesEyebrow}</p>
+            <h2 className="section-title font-bold">{t.guidesTitle}</h2>
           </div>
-          <Link
-            href={blogIndexHref}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-rose hover:text-rose-dark transition-colors"
-          >
+          <Link href={blogIndexHref} className="btn-pill self-start md:self-auto">
             <span>{t.guidesViewAll}</span>
             <ArrowRight className={`w-4 h-4 ${flipArrow ? "rotate-180" : ""}`} />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {posts.map((post) => {
-            const { title, excerpt } = localizedBlogPost(post.slug, tBlog, {
-              title: post.title,
-              excerpt: post.excerpt,
-            });
-            return (
-            <article
-              key={post.slug}
-              className="group flex flex-col bg-card rounded-2xl border border-border shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden"
-            >
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          <article data-aos="fade-up" className="theme-light group flex flex-col rounded-[1.25rem] overflow-hidden bg-blush">
+            <Link href={lead.href} className="relative aspect-square w-full overflow-hidden bg-muted block">
+              <span className="photo-pill">
+                {lead.post.readingTime} {t.guidesMinRead}
+              </span>
+              <Image
+                src={lead.post.image}
+                alt={lead.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+              />
+            </Link>
+            <div className="p-7 md:p-9 flex flex-col flex-1">
+              <p className="flex items-center gap-1.5 text-sm text-muted-foreground mb-3">
+                <Calendar className="w-4 h-4 text-rose" />
+                {lead.post.date}
+              </p>
+              <p className="text-2xl md:text-[1.75rem] font-bold tracking-tight leading-tight text-rose-dark mb-4">
+                <Link href={lead.href}>{lead.title}</Link>
+              </p>
+              <p className="text-base text-muted-foreground leading-relaxed mb-6 line-clamp-3">
+                {lead.excerpt}
+              </p>
               <Link
-                href={localizedPath(`/blog/${post.slug}`, locale)}
-                className="relative aspect-square w-full overflow-hidden bg-muted block"
+                href={lead.href}
+                className="mt-auto inline-flex items-center gap-1.5 font-bold text-foreground underline underline-offset-4 decoration-2 decoration-rose hover:text-rose-dark"
               >
-                <Image
-                  src={post.image}
-                  alt={title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
+                <span>{t.guidesReadMore}</span>
+                <ArrowRight className={`w-4 h-4 ${flipArrow ? "rotate-180" : ""}`} />
               </Link>
-              <div className="p-6 flex flex-col flex-1">
-                <div className="flex items-center gap-3 text-xs text-muted-foreground font-light mb-3">
-                  <span className="flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5 text-rose" />
-                    {post.date}
-                  </span>
-                  <span className="w-1 h-1 rounded-full bg-muted-foreground/40" />
-                  <span className="flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-rose" />
+            </div>
+          </article>
+
+          <div data-aos="fade-up" data-aos-delay="300" className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8 content-start">
+            {rest.map(({ post, title, excerpt, href }) => (
+              <article key={post.slug} className="group flex flex-col">
+                <Link
+                  href={href}
+                  className="relative aspect-square w-full overflow-hidden rounded-[1.25rem] bg-muted block mb-5"
+                >
+                  <span className="photo-pill">
                     {post.readingTime} {t.guidesMinRead}
                   </span>
-                </div>
-                <p className="text-lg font-serif font-semibold text-foreground leading-snug mb-3 group-hover:text-rose transition-colors line-clamp-2">
-                  <Link href={localizedPath(`/blog/${post.slug}`, locale)}>{title}</Link>
-                </p>
-                <p className="text-xs text-muted-foreground font-light leading-relaxed mb-6 line-clamp-3">
-                  {excerpt}
-                </p>
-                <Link
-                  href={localizedPath(`/blog/${post.slug}`, locale)}
-                  className="mt-auto inline-flex items-center gap-1 text-xs font-semibold text-rose hover:text-rose-dark group-hover:translate-x-1 transition-all"
-                >
-                  <span>{t.guidesReadMore}</span>
-                  <ArrowRight className={`w-3.5 h-3.5 ${flipArrow ? "rotate-180" : ""}`} />
+                  <Image
+                    src={post.image}
+                    alt={title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 25vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    loading="lazy"
+                  />
                 </Link>
-              </div>
-            </article>
-          );
-          })}
+                <p className="flex items-center gap-1.5 text-xs text-muted-foreground mb-2">
+                  <Clock className="w-3.5 h-3.5 text-rose" />
+                  {post.date}
+                </p>
+                <p className="text-lg font-bold tracking-tight text-white leading-snug mb-2 group-hover:text-rose-light transition-colors">
+                  <Link href={href}>{title}</Link>
+                </p>
+                <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">{excerpt}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

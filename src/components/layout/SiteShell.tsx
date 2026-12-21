@@ -2,6 +2,7 @@ import type { SiteLocale } from "@/i18n/locale";
 import { LocaleProvider } from "@/context/LocaleContext";
 import GlobalJsonLd from "@/components/GlobalJsonLd";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 
 export default function SiteShell({
   locale,
@@ -15,6 +16,7 @@ export default function SiteShell({
       <GlobalJsonLd />
       {children}
       <FloatingWhatsApp />
+      <ScrollReveal />
     </LocaleProvider>
   );
 }

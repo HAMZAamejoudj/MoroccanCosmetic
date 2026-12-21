@@ -45,12 +45,12 @@ export function DesktopSidebar({ headings }: DesktopSidebarProps) {
     <aside className="hidden lg:block w-[280px] shrink-0 sticky top-28 h-fit space-y-8">
       {/* Desktop TOC */}
       {showToc && (
-        <div className="p-6 rounded-2xl bg-card border border-border shadow-xs">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-rose mb-4 flex items-center gap-2">
+        <div className="p-6 rounded-[1.25rem] bg-card border border-border shadow-xs">
+          <h3 className="eyebrow mb-4">
             <List className="w-3.5 h-3.5" />
             {t.tocTitle}
           </h3>
-          <nav className="space-y-1.5 text-xs font-light max-h-[50vh] overflow-y-auto pr-2">
+          <nav className="space-y-1.5 text-xs max-h-[50vh] overflow-y-auto pr-2">
             {h2Headings.map((h) => (
               <a
                 key={h.id}
@@ -69,18 +69,18 @@ export function DesktopSidebar({ headings }: DesktopSidebarProps) {
       )}
 
       {/* Sidebar Quote Box (No certification claims) */}
-      <div className="p-6 rounded-2xl bg-gradient-to-b from-card to-blush/20 border border-border shadow-md text-center space-y-4">
+      <div className="p-6 rounded-[1.25rem] bg-gradient-to-b from-card to-blush/20 border border-border shadow-md text-center space-y-4">
         <div className="p-3 rounded-full bg-rose/10 text-rose w-fit mx-auto">
           <MessageSquare className="w-5 h-5" />
         </div>
-        <h4 className="font-serif font-semibold text-base text-foreground leading-snug">
+        <h4 className="font-bold text-base text-foreground leading-snug">
           {t.postBulkCtaTitle}
         </h4>
-        <p className="text-xs text-muted-foreground font-light leading-relaxed">{t.postBulkCtaDesc}</p>
+        <p className="text-xs text-muted-foreground leading-relaxed">{t.postBulkCtaDesc}</p>
         <div className="space-y-2.5 pt-2">
           <Link
             href="/contact/"
-            className="w-full inline-flex items-center justify-center gap-1.5 h-10 bg-rose text-white hover:bg-rose-dark rounded-xl font-semibold transition-all duration-200 text-xs shadow-xs"
+            className="w-full inline-flex items-center justify-center gap-1.5 h-10 bg-rose text-white hover:bg-rose-dark rounded-full font-bold transition-all duration-200 text-xs shadow-xs"
           >
             <span>{t.requestQuote}</span>
             <ArrowRight className="w-3.5 h-3.5" />

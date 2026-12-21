@@ -13,11 +13,12 @@ import { pathnameToLogical } from "@/lib/localePaths";
 import { localizedPathForLocale, localesForPath } from "@/lib/localeCatalog";
 
 const navLinkClass =
-  "shrink-0 whitespace-nowrap text-[15px] xl:text-base text-foreground/75 hover:text-foreground font-medium transition-colors duration-200";
+  "nav-link shrink-0 whitespace-nowrap text-[15px] xl:text-base font-bold text-white hover:text-rose-light transition-colors duration-200";
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const langRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname() ?? "/";
   const locale = useLocale();
@@ -26,7 +27,6 @@ export default function Header() {
   const flipArrow = locale === "ar";
 
   const navItems = [
-    { logical: "/", label: t.navHome },
     { logical: "/about", label: t.navAbout },
     { logical: "/products", label: t.navProducts },
     { logical: "/benefits", label: t.navBenefits },
@@ -48,28 +48,64 @@ export default function Header() {
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isMobileMenuOpen]);
+
+  const contactHref = localizedPathForLocale("/contact", locale);
+
+  // O&3 header: transparent over the home video, solid deep wine everywhere else / once scrolled.
+  const isHome = logical === "/";
+  const transparent = isHome && !scrolled && !isMobileMenuOpen;
+
+  const isActive = (href: string) =>
+    href === localizedPathForLocale("/", locale)
+      ? pathname === href
+      : pathname.startsWith(href);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border transition-colors duration-300">
-      <nav className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 h-20 lg:h-24 flex items-center justify-between gap-3 lg:grid lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-8 xl:gap-12">
+    <header
+      className={`site-header fixed top-0 left-0 right-0 z-50 text-white transition-[background-color,box-shadow] duration-300 ${
+        transparent
+          ? "bg-transparent"
+          : "bg-ink shadow-[0_10px_30px_-20px_rgba(0,0,0,0.6)]"
+      }`}
+    >
+      <nav className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 h-20 lg:h-24 flex items-center justify-between gap-3 lg:grid lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-6 xl:gap-10">
         <Link
           href={localizedPathForLocale("/", locale)}
-          className="site-brand flex items-center shrink-0"
+          className="site-brand flex items-center shrink-0 -translate-y-1.5 lg:-translate-y-2"
           dir="ltr"
           aria-label={siteConfig.brandName}
         >
           <Image
             src="/moroccan-cosmetic-logo.svg"
             alt={`${siteConfig.brandName} logo`}
-            width={2172}
-            height={724}
+            width={1666}
+            height={596}
             priority
-            className="h-11 lg:h-14 w-auto max-w-[12rem] lg:max-w-[15rem] object-contain object-left"
+            className="site-logo h-11 lg:h-[3.25rem] w-auto max-w-[11rem] lg:max-w-[13rem] object-contain object-left"
           />
         </Link>
 
-        <div className="hidden lg:flex items-center justify-center gap-5 xl:gap-8 2xl:gap-10 min-w-0">
-          {navItems.map(({ href, label }) => (
-            <Link key={href} href={href} className={navLinkClass}>
+        <div className="hidden lg:flex items-center justify-center gap-5 xl:gap-7 2xl:gap-10 min-w-0">
+          {navItems.filter(({ href }) => href !== contactHref).map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              className={navLinkClass}
+              aria-current={isActive(href) ? "page" : undefined}
+            >
               {label}
             </Link>
           ))}
@@ -80,26 +116,26 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setIsLangOpen((o) => !o)}
-              className="flex items-center gap-1.5 h-9 px-2.5 rounded-md border border-border bg-background hover:bg-muted transition-colors duration-200 cursor-pointer"
+              className="flex items-center justify-center gap-1.5 h-[3.25rem] px-2.5 rounded-full bg-transparent text-white hover:bg-white/10 transition-colors duration-200 cursor-pointer"
               aria-label="Select language"
             >
               <FlagIcon
                 language={locale}
-                className="h-3.5 w-[1.35rem] shrink-0 overflow-hidden rounded-[2px] border border-black/10"
+                className="h-3.5 w-[1.35rem] shrink-0 overflow-hidden rounded-[2px] border border-white/20"
               />
               <ChevronDown
-                className={`w-3 h-3 text-foreground/50 transition-transform duration-200 ${isLangOpen ? "rotate-180" : ""}`}
+                className={`w-3.5 h-3.5 text-white/80 transition-transform duration-200 ${isLangOpen ? "rotate-180" : ""}`}
               />
             </button>
 
             {isLangOpen && (
-              <div className="absolute end-0 mt-2 w-44 rounded-xl border border-border bg-background shadow-xl py-1 z-50 animate-fade-in">
+              <div className="absolute end-0 mt-2 w-48 rounded-2xl border border-border bg-background text-foreground shadow-xl p-1.5 z-50 animate-fade-in">
                 {localesForPath(logical).map((lang) => (
                   <Link
                     key={lang}
                     href={localizedPathForLocale(logical, lang)}
                     onClick={() => setIsLangOpen(false)}
-                    className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors ${
+                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm transition-colors ${
                       locale === lang
                         ? "text-rose font-semibold bg-rose/5"
                         : "text-foreground/75 hover:bg-muted hover:text-foreground"
@@ -118,7 +154,13 @@ export default function Header() {
 
           <Link
             href={localizedPathForLocale("/contact", locale)}
-            className="inline-flex items-center justify-center h-11 px-5 rounded-lg border border-border bg-background hover:bg-muted text-foreground font-semibold text-sm transition-colors duration-200 whitespace-nowrap"
+            className="inline-flex items-center justify-center h-[3.25rem] px-[1.4rem] rounded-full bg-rose hover:bg-rose-dark text-white font-bold text-base tracking-[-0.01em] transition-colors whitespace-nowrap"
+          >
+            {t.navContact}
+          </Link>
+          <Link
+            href={localizedPathForLocale("/contact", locale)}
+            className="hidden xl:inline-flex items-center justify-center h-[3.25rem] px-[1.4rem] rounded-full bg-white hover:bg-blush text-ink font-bold text-base tracking-[-0.01em] transition-colors whitespace-nowrap"
           >
             {t.headerRequestQuote}
           </Link>
@@ -131,7 +173,7 @@ export default function Header() {
                 key={lang}
                 href={localizedPathForLocale(logical, lang)}
                 className={`px-1.5 py-1 rounded text-xs font-bold transition-all ${
-                  locale === lang ? "bg-rose text-white" : "text-foreground/50"
+                  locale === lang ? "bg-white/20" : "opacity-60 hover:opacity-100"
                 }`}
                 title={flagLabelForLanguage(lang)}
                 aria-label={flagLabelForLanguage(lang)}
@@ -146,7 +188,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2 rounded-md hover:bg-muted text-foreground"
+            className="p-2.5 rounded-full bg-white text-ink hover:bg-blush transition-colors"
             aria-label="Toggle Menu"
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -155,24 +197,25 @@ export default function Header() {
       </nav>
 
       {isMobileMenuOpen && (
-        <div className="lg:hidden border-t border-border bg-background px-4 py-6 flex flex-col gap-1 animate-fade-in">
+        <div className="theme-dark lg:hidden fixed inset-x-0 top-20 bottom-0 overflow-y-auto px-6 py-8 flex flex-col gap-1 animate-fade-in">
           {navItems.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="text-foreground/80 hover:text-rose py-3 px-2 rounded-lg hover:bg-muted transition-colors font-medium text-base"
+              aria-current={isActive(href) ? "page" : undefined}
+              className="flex items-center justify-between border-b border-border py-4 text-2xl font-bold tracking-tight text-white hover:text-rose-light aria-[current=page]:text-rose-light transition-colors"
             >
               {label}
             </Link>
           ))}
 
-          <hr className="border-border my-3" />
+          <div className="h-6" />
 
           <Link
             href={localizedPathForLocale("/contact", locale)}
             onClick={() => setIsMobileMenuOpen(false)}
-            className="w-full inline-flex items-center justify-center gap-2 h-12 rounded-lg bg-rose text-white font-semibold transition-all duration-300 mb-3"
+            className="btn-pill w-full mb-3"
           >
             {t.headerRequestQuote}
           </Link>
@@ -181,7 +224,7 @@ export default function Header() {
             href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 h-12 rounded-lg bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold transition-all duration-300"
+            className="btn-pill w-full !bg-[#25D366] hover:!bg-[#1ebe5d]"
             aria-label={t.chatWhatsApp}
           >
             <svg viewBox="0 0 24 24" className="w-5 h-5 fill-white" xmlns="http://www.w3.org/2000/svg">

@@ -85,7 +85,7 @@ export default function DiscoveryModal({ isOpen, onClose }: DiscoveryModalProps)
 
         {/* content */}
         <div className="p-8 pb-10 text-center">
-          <h3 className="text-3xl font-serif font-semibold text-foreground mb-3 leading-tight">
+          <h3 className="text-3xl font-bold text-foreground mb-3 leading-tight">
             Discover Our
             <br />
             <span className="text-rose">Premium Essentials</span>
@@ -98,7 +98,7 @@ export default function DiscoveryModal({ isOpen, onClose }: DiscoveryModalProps)
             href="https://wa.me/212641517831"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 w-full h-14 bg-rose hover:bg-rose-dark text-white font-semibold text-lg rounded-2xl shadow-lg shadow-rose/20 hover:shadow-xl hover:shadow-rose/30 transition-all duration-300 group cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 w-full h-14 bg-rose hover:bg-rose-dark text-white font-semibold text-lg rounded-full shadow-lg shadow-rose/20 hover:shadow-xl hover:shadow-rose/30 transition-all duration-300 group cursor-pointer"
           >
             Download Wholesale Catalog
             <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />

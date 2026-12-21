@@ -1,36 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --background: 30 40% 98%;
-  --foreground: 25 10% 25%;
+  /* Palette: O&3-style layout, Moroccan Cosmetic rose (a little deeper than before). */
+  --background: 24 45% 97%;
+  --foreground: 350 14% 14%;
   --card: 0 0% 100%;
-  --card-foreground: 25 10% 25%;
+  --card-foreground: 350 14% 14%;
   --popover: 0 0% 100%;
-  --popover-foreground: 25 10% 25%;
-  --primary: 8 50% 62%;
+  --popover-foreground: 350 14% 14%;
+  --primary: 8 48% 52%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 15 50% 96%;
-  --secondary-foreground: 25 10% 30%;
-  --muted: 30 20% 94%;
-  --muted-foreground: 25 14% 28%;
-  --accent: 15 40% 92%;
-  --accent-foreground: 25 10% 30%;
+  --secondary: 15 45% 95%;
+  --secondary-foreground: 350 14% 20%;
+  --muted: 18 30% 93%;
+  --muted-foreground: 350 8% 32%;
+  --accent: 12 45% 91%;
+  --accent-foreground: 350 14% 20%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
-  --border: 35 25% 90%;
-  --input: 35 25% 90%;
-  --ring: 8 50% 62%;
-  --radius: 1rem;
-  --gold: 40 45% 62%;
+  --border: 15 22% 88%;
+  --input: 15 22% 86%;
+  --ring: 8 48% 52%;
+  --radius: 1.25rem;
+  --gold: 40 45% 58%;
   --gold-light: 40 40% 75%;
-  --gold-dark: 40 50% 50%;
-  --blush: 12 70% 96%;
-  --blush-deep: 12 60% 92%;
-  --rose: 8 50% 62%;
-  --rose-dark: 8 55% 52%;
+  --gold-dark: 40 50% 46%;
+  --blush: 12 70% 95%;
+  --blush-deep: 12 50% 89%;
+  --rose: 8 48% 52%;
+  --rose-dark: 8 50% 42%;
+  --rose-light: 354 82% 85%;
+  /* Deep rose: the dark brand colour (sections, header, footer, page heroes). */
+  --ink: 346 48% 30%;
+  --ink-soft: 346 40% 37%;
+  /* Very dark rose, only for shading photos and video. */
+  --shade: 346 45% 13%;
   --sage: 95 20% 70%;
-  --charcoal: 25 15% 25%;
-  --charcoal-light: 25 10% 45%;
+  --charcoal: 350 14% 14%;
+  --charcoal-light: 350 8% 40%;
 }
 
 @theme {
@@ -58,12 +65,16 @@
   --color-blush-deep: hsl(var(--blush-deep));
   --color-rose: hsl(var(--rose));
   --color-rose-dark: hsl(var(--rose-dark));
+  --color-rose-light: hsl(var(--rose-light));
+  --color-ink: hsl(var(--ink));
+  --color-ink-soft: hsl(var(--ink-soft));
+  --color-shade: hsl(var(--shade));
   --color-sage: hsl(var(--sage));
   --color-charcoal: hsl(var(--charcoal));
-  
-  --font-serif: var(--font-serif), Georgia, serif;
-  --font-sans: var(--font-sans), sans-serif;
-  
+
+  --font-sans: var(--font-albert), "Albert Sans", system-ui, sans-serif;
+  --font-serif: var(--font-albert), "Albert Sans", system-ui, sans-serif;
+
   --animate-fade-in: fade-in 0.6s ease-out forwards;
 
   @keyframes fade-in {
@@ -122,15 +133,9 @@ html[dir="rtl"] footer .footer-brand .footer-brand-desc {
   text-align: right;
 }
 
-/* Home hero: centered glass card over the background photo. */
-.home-hero-card-slot {
-  max-width: 40rem;
-  margin-left: auto;
-  margin-right: auto;
-}
-
+/* Home hero: text sits directly on the photo (start-aligned). */
 .home-hero-card {
-  text-align: center;
+  text-align: start;
 }
 
 html[dir="rtl"] .home-hero-card {
@@ -161,12 +166,10 @@ html[dir="rtl"] .home-hero-card {
 
 /* Hero text readability over the photo */
 .home-hero-card {
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55);
+  text-shadow: 0 2px 18px hsl(var(--shade) / 0.45);
 }
 .home-hero-card .hero-accent {
-  color: #a8402f;
-  font-weight: 700;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 10px rgba(255, 255, 255, 0.45);
+  color: hsl(var(--rose-light));
 }
 .home-hero-card a {
   text-shadow: none;
@@ -237,9 +240,7 @@ html[dir="rtl"] .home-hero-card {
   }
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-}
+
 
 .container-wide {
   max-width: 100rem;
@@ -252,8 +253,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .card-lift:hover {
-  box-shadow: 0 30px 60px -15px hsl(var(--primary) / 0.15);
-  transform: translateY(-12px);
+  box-shadow: 0 24px 48px -20px hsl(var(--ink) / 0.28);
+  transform: translateY(-6px);
 }
 
 .dark .card-lift:hover {
@@ -302,4 +303,416 @@ h1, h2, h3, h4, h5, h6 {
     radial-gradient(ellipse at 20% 30%, hsl(var(--rose) / 0.08) 0%, transparent 50%),
     radial-gradient(ellipse at 80% 70%, hsl(var(--gold) / 0.06) 0%, transparent 50%),
     radial-gradient(ellipse at 50% 50%, hsl(var(--background)) 0%, transparent 60%);
+}
+
+
+/* ==========================================================================
+   Design system (inspired by oand3.com, in Moroccan Cosmetic rose)
+   - Albert Sans for everything (text, titles, buttons), as on oand3.com.
+   - Pill buttons, 20px cards, alternating cream / deep-wine sections.
+   ========================================================================== */
+
+@layer base {
+  body {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  /* O&3 typography: Albert Sans everywhere, bold headings, -1% tracking. */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.16;
+  }
+  h2 {
+    color: hsl(var(--rose-dark));
+  }
+  ::selection {
+    background: hsl(var(--rose) / 0.25);
+  }
+}
+
+/* Arabic: Latin display fonts have no Arabic glyphs, keep IBM Plex Arabic. */
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .font-serif {
+  font-family: var(--font-arabic), var(--font-sans), sans-serif;
+  letter-spacing: 0;
+}
+
+
+@layer components {
+  /* Section heading, the big bold O&3-style title. */
+  .section-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.5rem);
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    color: var(--color-rose-dark);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-rose);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.75rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+
+  /* Pill buttons */
+  .btn-pill,
+  .btn-pill-light,
+  .btn-pill-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    transition: background-color 0.25s, color 0.25s, box-shadow 0.25s, transform 0.25s;
+    white-space: nowrap;
+  }
+  .btn-pill {
+    background: hsl(var(--rose));
+    color: #fff;
+  }
+  .btn-pill:hover {
+    background: hsl(var(--rose-dark));
+    box-shadow: 0 10px 24px -10px hsl(var(--rose) / 0.7);
+  }
+  .btn-pill-light {
+    background: #fff;
+    color: hsl(var(--ink));
+  }
+  .btn-pill-light:hover {
+    background: hsl(var(--blush));
+  }
+  .btn-pill-outline {
+    border: 2px solid currentColor;
+    background: transparent;
+    color: inherit;
+  }
+  .btn-pill-outline:hover {
+    background: hsl(var(--foreground) / 0.06);
+  }
+  .btn-pill svg,
+  .btn-pill-light svg,
+  .btn-pill-outline svg {
+    transition: transform 0.25s;
+  }
+  .btn-pill:hover svg,
+  .btn-pill-light:hover svg,
+  .btn-pill-outline:hover svg {
+    transform: translateX(3px);
+  }
+  html[dir="rtl"] .btn-pill:hover svg,
+  html[dir="rtl"] .btn-pill-light:hover svg,
+  html[dir="rtl"] .btn-pill-outline:hover svg {
+    transform: translateX(-3px);
+  }
+
+  /* Rounded media frame used beside text blocks */
+  .media-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem;
+  }
+
+  /* Soft card, no heavy border (O&3 grey/sage cards) */
+  .card-soft {
+    border-radius: 1.25rem;
+    background: hsl(var(--muted));
+  }
+}
+
+/* Deep-wine section: everything inside flips to light text automatically. */
+.theme-dark {
+  --color-background: hsl(var(--ink));
+  --color-foreground: hsl(0 0% 100%);
+  --color-card: hsl(var(--ink-soft));
+  --color-popover: hsl(var(--ink-soft));
+  --color-muted: hsl(346 38% 35%);
+  --color-muted-foreground: hsl(0 0% 100% / 0.82);
+  --color-secondary: hsl(346 38% 35%);
+  --color-secondary-foreground: hsl(0 0% 100%);
+  --color-accent: hsl(346 38% 37%);
+  --color-border: hsl(0 0% 100% / 0.18);
+  --color-blush: hsl(346 36% 38%);
+  --color-blush-deep: hsl(346 36% 42%);
+  --color-rose-dark: hsl(var(--rose-light));
+  background-color: hsl(var(--ink));
+  color: #fff;
+}
+.theme-dark h2 {
+  color: hsl(var(--rose-light));
+}
+.theme-dark .text-rose {
+  color: hsl(var(--rose-light));
+}
+.theme-dark .eyebrow {
+  color: hsl(var(--rose-light));
+}
+.theme-dark .card-soft {
+  background: hsl(var(--ink-soft));
+}
+.theme-dark .btn-pill-outline:hover {
+  background: hsl(0 0% 100% / 0.08);
+}
+
+/* Header link underline */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: hsl(var(--rose));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s;
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* FAQ accordions: + turns into x when open */
+details[open] > summary .faq-icon {
+  transform: rotate(45deg);
+}
+.faq-icon {
+  transition: transform 0.25s;
+}
+
+/* Light island inside a dark section (restores the default palette). */
+.theme-light {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-popover: hsl(var(--popover));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-border: hsl(var(--border));
+  --color-blush: hsl(var(--blush));
+  --color-blush-deep: hsl(var(--blush-deep));
+  --color-rose-dark: hsl(var(--rose-dark));
+  color: hsl(var(--foreground));
+}
+.theme-dark .theme-light .text-rose {
+  color: hsl(var(--rose));
+}
+
+/* Reading-time / tag pill sitting on top of a photo */
+.photo-pill {
+  position: absolute;
+  top: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 1;
+  border-radius: 9999px;
+  background: hsl(var(--shade) / 0.6);
+  backdrop-filter: blur(6px);
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Inner page hero: deep-wine block with large serif title (O&3 inner pages). */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.page-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 9999px;
+  background: hsl(var(--rose-light) / 0.2);
+  filter: blur(60px);
+  inset-inline-start: -6rem;
+  bottom: -8rem;
+}
+.page-hero h1 {
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+html[dir="rtl"] .page-hero h1 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.4rem);
+  line-height: 1.3;
+}
+
+/* Header logo: white silhouette on the dark / transparent header (like the O&3 white logo). */
+.site-header .site-logo {
+  filter: brightness(0) invert(1);
+}
+.nav-link::after {
+  background: hsl(var(--rose-light));
+}
+footer .footer-brand-logo img {
+  filter: brightness(0) invert(1);
+}
+
+
+/* ==========================================================================
+   O&3 animations (AOS-style reveal on scroll) — see components/ui/ScrollReveal.tsx
+   ========================================================================== */
+html.aos-ready [data-aos] {
+  transition-property: opacity, transform;
+  transition-duration: 0.6s;
+  transition-timing-function: ease-in-out;
+  will-change: opacity, transform;
+}
+html.aos-ready [data-aos]:not(.aos-animate) {
+  opacity: 0;
+}
+html.aos-ready [data-aos="fade-up"]:not(.aos-animate) {
+  transform: translate3d(0, 60px, 0);
+}
+html.aos-ready [data-aos="fade-down"]:not(.aos-animate) {
+  transform: translate3d(0, -60px, 0);
+}
+html.aos-ready [data-aos="fade-left"]:not(.aos-animate) {
+  transform: translate3d(60px, 0, 0);
+}
+html.aos-ready [data-aos="fade-right"]:not(.aos-animate) {
+  transform: translate3d(-60px, 0, 0);
+}
+html.aos-ready [data-aos="zoom-in"]:not(.aos-animate) {
+  transform: scale(0.92);
+}
+html.aos-ready [data-aos].aos-animate {
+  opacity: 1;
+  transform: none;
+}
+html.aos-ready [data-aos][data-aos-delay="50"].aos-animate { transition-delay: 50ms; }
+html.aos-ready [data-aos][data-aos-delay="100"].aos-animate { transition-delay: 100ms; }
+html.aos-ready [data-aos][data-aos-delay="150"].aos-animate { transition-delay: 150ms; }
+html.aos-ready [data-aos][data-aos-delay="200"].aos-animate { transition-delay: 200ms; }
+html.aos-ready [data-aos][data-aos-delay="250"].aos-animate { transition-delay: 250ms; }
+html.aos-ready [data-aos][data-aos-delay="300"].aos-animate { transition-delay: 300ms; }
+html.aos-ready [data-aos][data-aos-delay="350"].aos-animate { transition-delay: 350ms; }
+html.aos-ready [data-aos][data-aos-delay="400"].aos-animate { transition-delay: 400ms; }
+html.aos-ready [data-aos][data-aos-delay="450"].aos-animate { transition-delay: 450ms; }
+html.aos-ready [data-aos][data-aos-delay="500"].aos-animate { transition-delay: 500ms; }
+html.aos-ready [data-aos][data-aos-delay="550"].aos-animate { transition-delay: 550ms; }
+html.aos-ready [data-aos][data-aos-delay="600"].aos-animate { transition-delay: 600ms; }
+html.aos-ready [data-aos][data-aos-delay="650"].aos-animate { transition-delay: 650ms; }
+html.aos-ready [data-aos][data-aos-delay="700"].aos-animate { transition-delay: 700ms; }
+html.aos-ready [data-aos][data-aos-delay="750"].aos-animate { transition-delay: 750ms; }
+html.aos-ready [data-aos][data-aos-delay="800"].aos-animate { transition-delay: 800ms; }
+html.aos-ready [data-aos][data-aos-delay="850"].aos-animate { transition-delay: 850ms; }
+html.aos-ready [data-aos][data-aos-delay="900"].aos-animate { transition-delay: 900ms; }
+html.aos-ready [data-aos][data-aos-delay="950"].aos-animate { transition-delay: 950ms; }
+html.aos-ready [data-aos][data-aos-delay="1000"].aos-animate { transition-delay: 1000ms; }
+html.aos-ready [data-aos][data-aos-delay="1050"].aos-animate { transition-delay: 1050ms; }
+html.aos-ready [data-aos][data-aos-delay="1100"].aos-animate { transition-delay: 1100ms; }
+html.aos-ready [data-aos][data-aos-delay="1150"].aos-animate { transition-delay: 1150ms; }
+html.aos-ready [data-aos][data-aos-delay="1200"].aos-animate { transition-delay: 1200ms; }
+
+/* Horizontal card slider (O&3 Swiper look) */
+.drag-carousel {
+  scrollbar-width: none;
+  cursor: grab;
+  scroll-padding-inline: 0;
+}
+.drag-carousel::-webkit-scrollbar {
+  display: none;
+}
+.drag-carousel.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+  user-select: none;
+}
+.drag-carousel.is-dragging a {
+  pointer-events: none;
+}
+.drag-carousel img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.drag-carousel:focus-visible {
+  outline: 2px solid hsl(var(--rose));
+  outline-offset: 6px;
+  border-radius: 1rem;
+}
+
+/* Image that runs to the edge of the screen beside text (O&3 "text + image" block).
+   Rounded only on the side that faces the text. */
+.bleed-start {
+  margin-inline-start: -1rem;
+  border-start-start-radius: 0 !important;
+  border-end-start-radius: 0 !important;
+}
+.bleed-end {
+  margin-inline-end: -1rem;
+  border-start-end-radius: 0 !important;
+  border-end-end-radius: 0 !important;
+}
+@media (min-width: 640px) {
+  .bleed-start { margin-inline-start: -1.5rem; }
+  .bleed-end { margin-inline-end: -1.5rem; }
+}
+@media (min-width: 1024px) {
+  .bleed-start { margin-inline-start: -2.5rem; }
+  .bleed-end { margin-inline-end: -2.5rem; }
+}
+@media (min-width: 1280px) {
+  .bleed-start { margin-inline-start: -3.5rem; }
+  .bleed-end { margin-inline-end: -3.5rem; }
+}
+@media (min-width: 1536px) {
+  .bleed-start { margin-inline-start: -5rem; }
+  .bleed-end { margin-inline-end: -5rem; }
+}
+
+/* Image zoom on hover inside cards/frames */
+.img-zoom img {
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.img-zoom:hover img {
+  transform: scale(1.06);
+}
+
+/* Huge statement title (O&3 "Transparency in every drop") */
+.statement-title {
+  font-weight: 700;
+  font-size: clamp(3rem, 1.2rem + 6.4vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.036em;
+}
+html[dir="rtl"] .statement-title {
+  line-height: 1.15;
+  letter-spacing: 0;
 }

@@ -19,10 +19,10 @@ export function MobileToc({ headings }: MobileTocProps) {
   if (!showToc) return null;
 
   return (
-    <div className="lg:hidden mb-8 p-4 rounded-2xl bg-card border border-border shadow-xs">
+    <div className="lg:hidden mb-8 p-4 rounded-[1.25rem] bg-card border border-border shadow-xs">
       <button
         onClick={() => setIsMobileOpen(!isMobileOpen)}
-        className="w-full flex items-center justify-between font-serif font-semibold text-base text-foreground cursor-pointer"
+        className="w-full flex items-center justify-between font-bold text-base text-foreground cursor-pointer"
       >
         <span className="flex items-center gap-2">
           <List className="w-4 h-4 text-rose" />

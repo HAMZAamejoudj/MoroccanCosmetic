@@ -9,36 +9,39 @@ export default function AboutHeroVisual() {
 
   return (
     <aside
-      className="relative flex w-full min-h-[320px] sm:min-h-[380px] lg:min-h-[420px] lg:h-full flex-col"
+      className="relative w-full overflow-hidden rounded-[1.5rem] border border-white/15 bg-white/[0.07] p-6 sm:p-8 backdrop-blur-sm"
       aria-label={t.visualAria}
     >
-      <div className="relative flex flex-col sm:flex-row flex-1 gap-5 sm:gap-3 lg:gap-2 items-start justify-end lg:pt-2">
-        <div className="flex flex-col z-10 max-w-[320px] sm:max-w-[300px] pt-8 sm:pt-10 lg:pt-16 lg:pe-1">
-          <p className="font-serif text-4xl sm:text-5xl font-semibold text-foreground leading-[1.05]">
-            {t.visualCity}
-          </p>
-          <p className="mt-2 text-xl sm:text-2xl text-foreground/75 font-light">
+      {/* soft light in the corner of the card */}
+      <div
+        className="pointer-events-none absolute -top-24 -end-24 h-64 w-64 rounded-full bg-rose-light/20 blur-3xl"
+        aria-hidden
+      />
+
+      <div className="relative grid gap-6 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.4fr)] sm:items-center">
+        <div className="min-w-0">
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-rose-light">
+            <MapPin className="h-3.5 w-3.5" strokeWidth={2.25} aria-hidden />
             {t.visualCountry}
           </p>
-          <p className="mt-6 text-base sm:text-lg text-foreground/85 font-light leading-relaxed">
+          <p className="mt-4 font-bold text-[2rem] sm:text-[2.4rem] tracking-[-0.01em] text-white leading-[1.05]">
+            {t.visualCity}
+          </p>
+          <p className="mt-3 text-[15px] text-white/80 leading-relaxed">
             {t.visualBlurb}
           </p>
         </div>
 
-        <div className="flex flex-col shrink-0 items-center gap-6">
-          <div className="relative w-full max-w-[300px] sm:max-w-[400px] lg:max-w-[440px]">
-            <MoroccoFactoryMap ariaLabel={t.mapAlt} />
-          </div>
-
-          <p className="inline-flex items-center gap-2 text-base font-medium text-foreground">
-            <MapPin
-              className="h-5 w-5 text-rose shrink-0"
-              strokeWidth={2}
-              aria-hidden
-            />
-            {t.visualFooter}
-          </p>
+        <div className="relative mx-auto w-full max-w-[340px] sm:max-w-none sm:-me-2">
+          <MoroccoFactoryMap ariaLabel={t.mapAlt} />
         </div>
+      </div>
+
+      <div className="relative mt-6 flex items-center gap-3 border-t border-white/15 pt-5">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-rose text-white">
+          <MapPin className="h-4 w-4" strokeWidth={2} aria-hidden />
+        </span>
+        <p className="text-[15px] font-bold text-white">{t.visualFooter}</p>
       </div>
     </aside>
   );

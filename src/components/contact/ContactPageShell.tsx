@@ -109,15 +109,15 @@ export default function ContactPageShell() {
       <Header />
 
       <main className="pt-20 md:pt-24">
-        <section className="relative py-16 md:py-24 border-b border-border bg-blush/10 overflow-hidden">
+        <section className="theme-dark page-hero py-20 md:py-28">
           <div className="container-wide px-4 md:px-8 relative z-10 text-center max-w-4xl mx-auto">
-            <span className="text-sm font-semibold uppercase tracking-wider text-rose">
+            <span className="eyebrow">
               {t.heroSub}
             </span>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-serif font-semibold mt-3 mb-6 text-foreground leading-tight">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-[-0.01em] mt-3 mb-6 text-foreground leading-tight">
               {t.heroTitle}
             </h1>
-            <p className="text-base md:text-lg text-muted-foreground font-light max-w-2xl mx-auto">
+            <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
               {t.heroDesc}
             </p>
           </div>
@@ -128,13 +128,13 @@ export default function ContactPageShell() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               <div className="lg:col-span-5 space-y-8">
                 <div>
-                  <span className="text-sm font-semibold uppercase tracking-wider text-rose">
+                  <span className="eyebrow">
                     {t.infoSub}
                   </span>
-                  <h2 className="text-2xl md:text-3xl font-serif font-semibold mt-2 mb-4">
+                  <h2 className="text-2xl md:text-3xl font-bold mt-2 mb-4">
                     {t.infoTitle}
                   </h2>
-                  <p className="text-sm md:text-base text-muted-foreground font-light leading-relaxed mb-6">
+                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-6">
                     {t.infoP1}
                   </p>
                   <p className="text-sm font-medium text-rose">{t.infoTagline}</p>
@@ -145,7 +145,7 @@ export default function ContactPageShell() {
                     href="https://wa.me/212641517831"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-5 rounded-2xl bg-card border border-border hover:border-rose/30 shadow-xs flex gap-4 items-center transition-all duration-300 group"
+                    className="p-5 rounded-[1.25rem] bg-card border border-border hover:border-rose/30 shadow-xs flex gap-4 items-center transition-all duration-300 group"
                   >
                     <div className="p-3 rounded-full bg-rose/10 text-rose group-hover:bg-rose group-hover:text-white transition-colors duration-300">
                       <Phone className="w-5 h-5" />
@@ -162,7 +162,7 @@ export default function ContactPageShell() {
 
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="p-5 rounded-2xl bg-card border border-border hover:border-rose/30 shadow-xs flex gap-4 items-center transition-all duration-300 group"
+                    className="p-5 rounded-[1.25rem] bg-card border border-border hover:border-rose/30 shadow-xs flex gap-4 items-center transition-all duration-300 group"
                   >
                     <div className="p-3 rounded-full bg-rose/10 text-rose group-hover:bg-rose group-hover:text-white transition-colors duration-300">
                       <Mail className="w-5 h-5" />
@@ -177,7 +177,7 @@ export default function ContactPageShell() {
                     </div>
                   </a>
 
-                  <div className="p-5 rounded-2xl bg-card border border-border flex gap-4 items-center">
+                  <div className="p-5 rounded-[1.25rem] bg-card border border-border flex gap-4 items-center">
                     <div className="p-3 rounded-full bg-rose/10 text-rose">
                       <MapPin className="w-5 h-5" />
                     </div>
@@ -191,7 +191,7 @@ export default function ContactPageShell() {
                     </div>
                   </div>
 
-                  <div className="p-5 rounded-2xl bg-card border border-border flex gap-4 items-center">
+                  <div className="p-5 rounded-[1.25rem] bg-card border border-border flex gap-4 items-center">
                     <div className="p-3 rounded-full bg-rose/10 text-rose">
                       <Clock className="w-5 h-5" />
                     </div>
@@ -208,7 +208,7 @@ export default function ContactPageShell() {
               </div>
 
               <div className="lg:col-span-7">
-                <div className="p-8 rounded-3xl bg-card border border-border shadow-lg relative overflow-hidden">
+                <div className="p-8 rounded-[1.5rem] bg-card border border-border shadow-lg relative overflow-hidden">
                   <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-rose/5 blur-3xl pointer-events-none" />
 
                   {submitted ? (
@@ -216,26 +216,26 @@ export default function ContactPageShell() {
                       <div className="w-16 h-16 rounded-full bg-rose/10 text-rose flex items-center justify-center mb-6">
                         <Check className="w-8 h-8" />
                       </div>
-                      <h3 className="text-2xl font-serif font-semibold mb-3">
+                      <h3 className="text-2xl font-bold mb-3">
                         {t.successTitle}
                       </h3>
-                      <p className="text-sm text-muted-foreground font-light max-w-md mx-auto mb-8">
+                      <p className="text-sm text-muted-foreground max-w-md mx-auto mb-8">
                         {t.successDesc}
                       </p>
                       <button
                         type="button"
                         onClick={() => setSubmitted(false)}
-                        className="inline-flex items-center gap-2 h-11 px-6 rounded-md bg-rose text-white hover:bg-rose-dark font-medium transition-colors"
+                        className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-rose text-white hover:bg-rose-dark font-bold transition-colors"
                       >
                         {t.successAnother}
                       </button>
                     </div>
                   ) : (
                     <div>
-                      <h3 className="text-xl font-serif font-semibold mb-2">
+                      <h3 className="text-xl font-bold mb-2">
                         {t.formTitle}
                       </h3>
-                      <p className="text-sm text-muted-foreground mb-6 font-light">
+                      <p className="text-sm text-muted-foreground mb-6">
                         {t.formDesc}
                       </p>
 
@@ -345,7 +345,7 @@ export default function ContactPageShell() {
                         <button
                           type="submit"
                           disabled={loading}
-                          className="w-full h-12 rounded-lg bg-rose text-white hover:bg-rose-dark font-semibold shadow-md hover:shadow-lg hover:shadow-rose/25 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                          className="w-full h-12 rounded-full bg-rose text-white hover:bg-rose-dark font-bold shadow-md hover:shadow-lg hover:shadow-rose/25 transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           {loading ? (
                             <span>{t.submitLoading}</span>
@@ -361,7 +361,7 @@ export default function ContactPageShell() {
                   )}
                 </div>
 
-                <div className="mt-6 p-6 rounded-2xl bg-gradient-to-r from-emerald-500/5 to-emerald-500/10 border border-emerald-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="mt-6 p-6 rounded-[1.25rem] bg-gradient-to-r from-emerald-500/5 to-emerald-500/10 border border-emerald-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="flex gap-3.5 items-center">
                     <div className="p-3 rounded-full bg-emerald-500/15 text-emerald-600">
                       <MessageSquare className="w-5 h-5" />
@@ -370,7 +370,7 @@ export default function ContactPageShell() {
                       <h4 className="text-sm font-semibold text-foreground">
                         {t.whatsappTitle}
                       </h4>
-                      <p className="text-xs text-muted-foreground font-light">
+                      <p className="text-xs text-muted-foreground">
                         {t.whatsappDesc}
                       </p>
                     </div>
@@ -379,7 +379,7 @@ export default function ContactPageShell() {
                     href="https://wa.me/212641517831?text=Hello,%20I'm%20visiting%20your%20website%20and%20need%20a%20wholesale/private%20label%20quote."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs transition-colors shrink-0"
+                    className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs transition-colors shrink-0"
                   >
                     {t.whatsappButton}
                     <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />

@@ -34,7 +34,7 @@ export default function BlogPostHeader({
   return (
     <>
       <div className="container-wide px-4 md:px-8 mb-8">
-        <nav className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground font-light flex-wrap">
+        <nav className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground flex-wrap">
           <Link href="/" className="hover:text-rose transition-colors">{tHome.navHome}</Link>
           <ChevronRight className="w-3.5 h-3.5 text-muted-foreground/50" />
           <Link href="/blog/" className="hover:text-rose transition-colors">{tHome.navBlog}</Link>
@@ -47,10 +47,10 @@ export default function BlogPostHeader({
         <span className="inline-block px-3.5 py-1 rounded-full bg-rose/10 border border-rose/20 text-rose font-semibold text-xs uppercase tracking-wider mb-4">
           {category}
         </span>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-semibold text-foreground leading-tight mb-6">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-[-0.01em] text-foreground leading-tight mb-6">
           {title}
         </h1>
-        <div className="flex items-center justify-center gap-3 text-xs sm:text-sm text-muted-foreground font-light flex-wrap">
+        <div className="flex items-center justify-center gap-3 text-xs sm:text-sm text-muted-foreground flex-wrap">
           <span>{t.byAuthor} {author}</span>
           <span className="w-1.5 h-1.5 rounded-full bg-rose/30" />
           <span className="flex items-center gap-1">
@@ -63,7 +63,7 @@ export default function BlogPostHeader({
             {readingTime} {t.minRead}
           </span>
         </div>
-        <div className="relative aspect-[4/3] md:aspect-[16/9] w-full rounded-2xl overflow-hidden border border-border shadow-lg mt-8 bg-muted">
+        <div className="relative aspect-[4/3] md:aspect-[16/9] w-full rounded-[1.25rem] overflow-hidden border border-border shadow-lg mt-8 bg-muted">
           {/* Blurred copy fills the frame; the real photo is shown whole on top. */}
           <Image
             src={image}

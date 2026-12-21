@@ -9,7 +9,7 @@ export default function NotFound() {
         <span className="text-sm font-semibold uppercase tracking-wider text-rose">Error Code 404</span>
         
         {/* Title */}
-        <h1 className="text-4xl font-serif font-semibold mt-2 mb-4">
+        <h1 className="text-4xl font-bold tracking-[-0.01em] mt-2 mb-4">
           404 Page not found
         </h1>
         
