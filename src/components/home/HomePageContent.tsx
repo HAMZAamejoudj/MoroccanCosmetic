@@ -304,9 +304,6 @@ export default function HomePageContent({
                         {locale === "fr" ? "Photo bientôt disponible" : locale === "ar" ? "الصورة قريباً" : "Photo coming soon"}
                       </span>
                     )}
-                    <span className="absolute top-3 start-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-bold tabular-nums text-ink">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
                   </span>
                   <span className="flex flex-1 flex-col px-3 pt-5 pb-3">
                     <span className="text-lg font-bold tracking-[-0.01em] text-foreground leading-snug mb-2 group-hover:text-rose-dark transition-colors">
@@ -343,6 +340,39 @@ export default function HomePageContent({
               ) : null}
             </div>
           ) : null}
+        </div>
+      </section>
+
+      {/* ── Taliouine Saffron Video Showcase ── */}
+      <section className="py-16 md:py-24 bg-blush/50">
+        <div className={PAGE_CONTAINER}>
+          <div data-aos="fade-up" className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <div className="media-frame aspect-video w-full overflow-hidden rounded-[1.5rem] bg-ink shadow-md">
+              <video
+                className="h-full w-full object-cover"
+                src="/videos/taliouine-saffron.mp4"
+                poster="/videos/taliouine-saffron-poster.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={t.saffronTitle}
+              />
+            </div>
+            <div>
+              <p className="eyebrow mb-3">{t.saffronEyebrow}</p>
+              <h2 className="section-title font-bold mb-5">{t.saffronTitle}</h2>
+              <p className={`text-lg ${bodyText} mb-8`}>{t.saffronDesc}</p>
+              <Link
+                href={localizedPathForLocale("/products/taliouine-saffron", locale)}
+                className="btn-pill"
+              >
+                {t.saffronCta}
+                <ArrowRight className={`w-4 h-4 ${flipArrow ? "rotate-180" : ""}`} />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -6,9 +6,9 @@ export const imageMeta = {
     "bytes": 190344
   },
   "/images/catalog/argan-lip-balm.webp": {
-    "width": 1100,
-    "height": 1100,
-    "bytes": 156372
+    "width": 1000,
+    "height": 1000,
+    "bytes": 58170
   },
   "/images/catalog/orange-blossom-shower-gel.webp": {
     "width": 1100,
@@ -41,14 +41,14 @@ export const imageMeta = {
     "bytes": 142676
   },
   "/images/catalog/taliouine-saffron.webp": {
-    "width": 1100,
-    "height": 1100,
-    "bytes": 176308
+    "width": 1000,
+    "height": 1000,
+    "bytes": 431522
   },
   "/images/catalog/moroccan-kohl.webp": {
-    "width": 1100,
-    "height": 1100,
-    "bytes": 187730
+    "width": 1000,
+    "height": 1000,
+    "bytes": 82384
   },
   "/images/hero/argan-oil-bottles-argan-tree.webp": {
     "width": 1400,
@@ -91,9 +91,9 @@ export const imageMeta = {
     "bytes": 65606
   },
   "/images/catalog/black-soap.webp": {
-    "width": 1024,
-    "height": 1024,
-    "bytes": 147932
+    "width": 1000,
+    "height": 1000,
+    "bytes": 227148
   },
   "/images/catalog/rose-water.webp": {
     "width": 1024,
@@ -146,9 +146,14 @@ export const imageMeta = {
     "bytes": 60634
   },
   "/images/factory/bulk-production.webp": {
-    "width": 719,
-    "height": 1280,
-    "bytes": 55680
+    "width": 1024,
+    "height": 1024,
+    "bytes": 130760
+  },
+  "/images/factory/private-label-bottles.webp": {
+    "width": 1024,
+    "height": 1024,
+    "bytes": 263624
   },
   "/images/factory/order-packing.webp": {
     "width": 989,
@@ -181,9 +186,9 @@ export const imageMeta = {
     "bytes": 113104
   },
   "/images/manufacture/hammam-kits.webp": {
-    "width": 1200,
-    "height": 896,
-    "bytes": 136236
+    "width": 1024,
+    "height": 1024,
+    "bytes": 81010
   },
   "/images/benefits-hero.webp": {
     "width": 960,

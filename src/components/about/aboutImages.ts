@@ -1,7 +1,7 @@
 import { siteImages } from "@/config/siteImages";
 
 export const aboutImages = {
-  exportPallet: siteImages.factory.exportPallet.src,
+  exportPallet: siteImages.factory.privateLabelBottles.src,
   bulkProduction: siteImages.factory.bulkProduction.src,
-  orderPacking: siteImages.factory.orderPacking.src,
+  orderPacking: siteImages.heroHome.src,
 } as const;

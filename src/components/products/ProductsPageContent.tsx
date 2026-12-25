@@ -181,11 +181,6 @@ export default function ProductsPageContent({ meta }: { meta: Record<string, Pro
                           {locale === "fr" ? "Photo bientôt disponible" : locale === "ar" ? "الصورة قريباً" : "Photo coming soon"}
                         </span>
                       )}
-                      {m ? (
-                        <span className="absolute top-4 start-4 rounded-full bg-ink/85 backdrop-blur-sm px-3 py-1 text-xs font-bold text-white">
-                          {m.categoryName}
-                        </span>
-                      ) : null}
                     </Link>
                     <div className="p-6 md:p-7 flex flex-col flex-grow">
                       <Link href={productUrl}>

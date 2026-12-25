@@ -84,7 +84,11 @@ export const siteImages = {
     ),
     bulkProduction: img(
       "/images/factory/bulk-production.webp",
-      "Bulk jars and argan oil on the production bench in Marrakech",
+      "Morocco Cosmetic bottled argan oil, prickly pear oil, rose water and anti-wrinkle serums with argan nuts in Marrakech",
+    ),
+    privateLabelBottles: img(
+      "/images/factory/private-label-bottles.webp",
+      "Rows of amber glass dropper bottles with gold collars prepared for private label filling at Morocco Cosmetic",
     ),
     orderPacking: img(
       "/images/factory/order-packing.webp",
